@@ -1,0 +1,1728 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Data Obat - Apotek Densut</title>
+
+<!-- FONT -->
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+<!-- ICON -->
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css"/>
+
+<style>
+
+:root{
+
+    --bg:#fff8fd;
+    --bg2:#fdf4ff;
+
+    --sidebar:#6d28d9;
+    --sidebar2:#9333ea;
+
+    --primary:#ec4899;
+    --primary2:#d946ef;
+    --primary3:#8b5cf6;
+
+    --white:#ffffff;
+
+    --text:#4c1d95;
+    --muted:#a855f7;
+
+    --border:#f3d4ea;
+
+    --card:rgba(255,255,255,.82);
+
+    --shadow:
+        0 15px 40px rgba(217,70,239,.12);
+
+    --green:#10b981;
+    --green-bg:#ecfdf5;
+
+    --orange:#fb7185;
+    --orange-bg:#fff1f2;
+
+    --red:#ef4444;
+    --red-bg:#fef2f2;
+}
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:'Inter',sans-serif;
+}
+
+body{
+
+    background:
+        radial-gradient(circle at top left,#ffe4f1 0%,transparent 25%),
+        radial-gradient(circle at bottom right,#f5d0fe 0%,transparent 30%),
+        linear-gradient(135deg,#fff8fc,#faf5ff,#fdf4ff);
+
+    min-height:100vh;
+
+    color:var(--text);
+
+    display:flex;
+
+    overflow-x:hidden;
+}
+
+/* ================= SIDEBAR ================= */
+
+.admin-sidebar{
+
+    width:290px;
+    height:100vh;
+
+    position:fixed;
+
+    top:0;
+    left:-290px;
+
+    z-index:1000;
+
+    padding:28px 20px;
+
+    background:
+        linear-gradient(
+            180deg,
+            #6d28d9,
+            #9333ea,
+            #c026d3
+        );
+
+    transition:.35s ease;
+
+    overflow:hidden;
+
+    box-shadow:
+        0 0 50px rgba(147,51,234,.25);
+}
+
+.admin-sidebar::before{
+
+    content:'';
+
+    position:absolute;
+
+    width:220px;
+    height:220px;
+
+    border-radius:50%;
+
+    background:
+        rgba(255,255,255,.08);
+
+    top:-60px;
+    right:-60px;
+}
+
+.admin-sidebar::after{
+
+    content:'';
+
+    position:absolute;
+
+    width:180px;
+    height:180px;
+
+    border-radius:50%;
+
+    background:
+        rgba(255,255,255,.06);
+
+    bottom:-60px;
+    left:-60px;
+}
+
+.admin-sidebar.show-sidebar{
+    left:0;
+}
+
+.sidebar-brand{
+
+    display:flex;
+    align-items:center;
+    gap:14px;
+
+    margin-bottom:42px;
+
+    position:relative;
+    z-index:2;
+}
+
+.brand-logo{
+
+    width:58px;
+    height:58px;
+
+    border-radius:20px;
+
+    display:flex;
+    align-items:center;
+    justify-content:center;
+
+    background:
+        linear-gradient(
+            135deg,
+            #ec4899,
+            #fb7185
+        );
+
+    color:white;
+
+    font-size:22px;
+
+    box-shadow:
+        0 12px 25px rgba(236,72,153,.35);
+}
+
+.sidebar-brand h2{
+
+    color:white;
+
+    font-size:20px;
+
+    font-weight:800;
+}
+
+.sidebar-brand p{
+
+    color:#ede9fe;
+
+    font-size:12px;
+}
+
+.sidebar-menu{
+
+    display:flex;
+    flex-direction:column;
+
+    gap:10px;
+
+    position:relative;
+    z-index:2;
+
+    height:calc(100% - 110px);
+}
+
+.menu-item{
+
+    display:flex;
+    align-items:center;
+    gap:14px;
+
+    padding:15px 18px;
+
+    border-radius:18px;
+
+    color:#f5f3ff;
+
+    text-decoration:none;
+
+    cursor:pointer;
+
+    transition:.3s ease;
+
+    font-size:14px;
+    font-weight:600;
+}
+
+.menu-item i{
+
+    width:18px;
+    text-align:center;
+}
+
+.menu-item:hover{
+
+    background:
+        rgba(255,255,255,.14);
+
+    transform:translateX(5px);
+}
+
+.menu-item.active{
+
+    background:
+        linear-gradient(
+            135deg,
+            rgba(255,255,255,.22),
+            rgba(255,255,255,.08)
+        );
+
+    border:1px solid rgba(255,255,255,.15);
+
+    box-shadow:
+        0 10px 25px rgba(255,255,255,.08);
+}
+
+.menu-item.logout{
+
+    margin-top:auto;
+
+    background:
+        rgba(255,255,255,.08);
+}
+
+.menu-item.logout:hover{
+
+    background:
+        linear-gradient(
+            135deg,
+            #fb7185,
+            #ec4899
+        );
+}
+
+/* ================= OVERLAY ================= */
+
+.sidebar-overlay{
+
+    position:fixed;
+    inset:0;
+
+    background:
+        rgba(88,28,135,.35);
+
+    backdrop-filter:blur(5px);
+
+    z-index:999;
+
+    opacity:0;
+    visibility:hidden;
+
+    transition:.3s ease;
+}
+
+.sidebar-overlay.show-overlay{
+
+    opacity:1;
+    visibility:visible;
+}
+
+/* ================= CONTENT ================= */
+
+.admin-container{
+
+    flex:1;
+    width:100%;
+}
+
+.main-content{
+
+    max-width:1550px;
+
+    margin:auto;
+
+    padding:32px;
+}
+
+/* ================= TOPBAR ================= */
+
+.top-navbar{
+
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+
+    margin-bottom:32px;
+
+    gap:20px;
+}
+
+.left-nav-group{
+
+    display:flex;
+    align-items:center;
+    gap:16px;
+}
+
+.hamburger-btn,
+.back-btn{
+
+    width:55px;
+    height:55px;
+
+    border:none;
+
+    border-radius:18px;
+
+    background:
+        rgba(255,255,255,.78);
+
+    backdrop-filter:blur(15px);
+
+    color:#d946ef;
+
+    font-size:18px;
+
+    cursor:pointer;
+
+    box-shadow:var(--shadow);
+
+    transition:.3s ease;
+}
+
+.hamburger-btn:hover,
+.back-btn:hover{
+
+    transform:translateY(-3px);
+
+    background:
+        linear-gradient(
+            135deg,
+            #ec4899,
+            #d946ef
+        );
+
+    color:white;
+}
+
+.search-wrapper{
+
+    position:relative;
+
+    width:380px;
+}
+
+.search-wrapper input{
+
+    width:100%;
+
+    border:none;
+    outline:none;
+
+    padding:17px 20px 17px 52px;
+
+    border-radius:22px;
+
+    background:
+        rgba(255,255,255,.8);
+
+    backdrop-filter:blur(16px);
+
+    box-shadow:var(--shadow);
+
+    color:var(--text);
+
+    font-size:14px;
+}
+
+.search-wrapper input::placeholder{
+
+    color:#c084fc;
+}
+
+.search-icon{
+
+    position:absolute;
+
+    left:18px;
+    top:50%;
+
+    transform:translateY(-50%);
+
+    color:#d946ef;
+}
+
+/* ================= HEADER ================= */
+
+.page-header{
+
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+
+    gap:20px;
+
+    margin-bottom:28px;
+
+    background:
+        linear-gradient(
+            135deg,
+            #ec4899,
+            #d946ef,
+            #8b5cf6
+        );
+
+    border-radius:34px;
+
+    padding:34px;
+
+    color:white;
+
+    box-shadow:
+        0 20px 45px rgba(217,70,239,.22);
+
+    position:relative;
+
+    overflow:hidden;
+}
+
+.page-header::before{
+
+    content:'';
+
+    position:absolute;
+
+    width:220px;
+    height:220px;
+
+    border-radius:50%;
+
+    background:
+        rgba(255,255,255,.08);
+
+    right:-60px;
+    top:-60px;
+}
+
+.page-header h1{
+
+    font-size:32px;
+
+    font-weight:800;
+
+    margin-bottom:10px;
+
+    font-family:'Poppins',sans-serif;
+}
+
+.page-header p{
+
+    max-width:650px;
+
+    font-size:14px;
+
+    line-height:1.8;
+
+    color:#fdf4ff;
+}
+
+.btn-add-obat{
+
+    border:none;
+
+    padding:15px 22px;
+
+    border-radius:18px;
+
+    background:white;
+
+    color:#9333ea;
+
+    font-size:14px;
+    font-weight:700;
+
+    cursor:pointer;
+
+    text-decoration:none;
+
+    display:flex;
+    align-items:center;
+    gap:10px;
+
+    transition:.3s ease;
+
+    position:relative;
+    z-index:2;
+}
+
+.btn-add-obat:hover{
+
+    transform:translateY(-3px);
+}
+
+/* ================= TOOLBAR ================= */
+
+.toolbar{
+
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+
+    gap:18px;
+
+    margin-bottom:25px;
+
+    flex-wrap:wrap;
+}
+
+.filter-select{
+
+    border:none;
+    outline:none;
+
+    background:
+        rgba(255,255,255,.8);
+
+    padding:15px 18px;
+
+    border-radius:18px;
+
+    box-shadow:var(--shadow);
+
+    font-size:14px;
+
+    min-width:240px;
+
+    color:#6b21a8;
+}
+
+/* ================= TABLE ================= */
+
+.medicine-card{
+
+    background:
+        rgba(255,255,255,.82);
+
+    backdrop-filter:blur(18px);
+
+    border-radius:32px;
+
+    padding:28px;
+
+    box-shadow:var(--shadow);
+
+    border:1px solid rgba(255,255,255,.5);
+
+    overflow-x:auto;
+}
+
+.medicine-table{
+
+    width:100%;
+
+    border-collapse:collapse;
+
+    min-width:1150px;
+}
+
+.medicine-table thead th{
+
+    text-align:left;
+
+    padding:17px;
+
+    font-size:12px;
+
+    color:#9333ea;
+
+    background:
+        linear-gradient(
+            135deg,
+            #fdf2f8,
+            #faf5ff
+        );
+
+    text-transform:uppercase;
+
+    letter-spacing:.8px;
+
+    font-weight:700;
+}
+
+.medicine-table thead th:first-child{
+    border-radius:16px 0 0 16px;
+}
+
+.medicine-table thead th:last-child{
+    border-radius:0 16px 16px 0;
+}
+
+.medicine-table td{
+
+    padding:18px 16px;
+
+    border-bottom:1px solid #f5d0fe;
+
+    font-size:14px;
+
+    color:#6b21a8;
+}
+
+.medicine-table tbody tr:hover{
+
+    background:#fff7fb;
+}
+
+.medicine-info{
+
+    display:flex;
+    align-items:center;
+    gap:14px;
+}
+
+.medicine-img{
+
+    width:56px;
+    height:56px;
+
+    border-radius:16px;
+
+    object-fit:cover;
+
+    border:1px solid var(--border);
+}
+
+.medicine-name{
+
+    font-weight:700;
+
+    margin-bottom:4px;
+}
+
+.medicine-sku{
+
+    font-size:12px;
+
+    color:#a855f7;
+}
+
+.status-badge{
+
+    padding:8px 14px;
+
+    border-radius:999px;
+
+    font-size:12px;
+
+    font-weight:700;
+
+    display:inline-flex;
+    align-items:center;
+    gap:7px;
+}
+
+.status-aman{
+    background:var(--green-bg);
+    color:var(--green);
+}
+
+.status-kritis{
+    background:var(--orange-bg);
+    color:var(--orange);
+}
+
+.status-habis{
+    background:var(--red-bg);
+    color:var(--red);
+}
+
+.expired-text{
+
+    font-weight:600;
+}
+
+.action-btns{
+
+    display:flex;
+    gap:10px;
+}
+
+.btn-action{
+
+    width:40px;
+    height:40px;
+
+    border:none;
+
+    border-radius:14px;
+
+    background:white;
+
+    box-shadow:var(--shadow);
+
+    cursor:pointer;
+
+    transition:.25s ease;
+
+    font-size:14px;
+}
+
+.btn-action:hover{
+
+    transform:translateY(-2px);
+}
+
+.btn-edit{
+    color:#9333ea;
+}
+
+.btn-delete{
+    color:#ef4444;
+}
+
+.empty-data{
+
+    text-align:center;
+
+    padding:60px !important;
+
+    color:#c026d3;
+
+    font-weight:600;
+}
+
+/* ================= MODAL ================= */
+
+.modal{
+
+    position:fixed;
+    inset:0;
+
+    background:rgba(88,28,135,.45);
+
+    backdrop-filter:blur(4px);
+
+    display:none;
+
+    align-items:center;
+    justify-content:center;
+
+    z-index:2000;
+
+    padding:20px;
+}
+
+.modal.show{
+    display:flex;
+}
+
+.modal-content{
+
+    width:100%;
+    max-width:700px;
+
+    background:white;
+
+    border-radius:32px;
+
+    padding:30px;
+
+    max-height:90vh;
+
+    overflow-y:auto;
+
+    animation:popup .25s ease;
+}
+
+@keyframes popup{
+
+    from{
+        opacity:0;
+        transform:translateY(15px);
+    }
+
+    to{
+        opacity:1;
+        transform:translateY(0);
+    }
+}
+
+.modal-header{
+
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+
+    margin-bottom:24px;
+}
+
+.modal-header h2{
+
+    font-size:24px;
+
+    font-weight:800;
+
+    color:#6b21a8;
+}
+
+.close-btn{
+
+    width:42px;
+    height:42px;
+
+    border:none;
+
+    border-radius:14px;
+
+    background:#fdf2f8;
+
+    cursor:pointer;
+
+    font-size:18px;
+
+    color:#d946ef;
+}
+
+.form-group{
+    margin-bottom:20px;
+}
+
+.form-group label{
+
+    display:block;
+
+    margin-bottom:8px;
+
+    font-size:13px;
+
+    font-weight:700;
+
+    color:#7e22ce;
+}
+
+.form-control{
+
+    width:100%;
+
+    padding:14px 16px;
+
+    border-radius:16px;
+
+    border:1px solid #f3d4ea;
+
+    outline:none;
+
+    font-size:14px;
+}
+
+.form-control:focus{
+
+    border-color:#f9a8d4;
+
+    box-shadow:
+        0 0 0 4px rgba(236,72,153,.08);
+}
+
+.form-row{
+
+    display:grid;
+
+    grid-template-columns:1fr 1fr;
+
+    gap:18px;
+}
+
+.textarea-control{
+
+    min-height:120px;
+
+    resize:vertical;
+}
+
+.modal-actions{
+
+    display:flex;
+    justify-content:flex-end;
+
+    gap:12px;
+
+    margin-top:20px;
+}
+
+.btn-secondary{
+
+    border:none;
+
+    padding:14px 18px;
+
+    border-radius:14px;
+
+    background:#f3e8ff;
+
+    cursor:pointer;
+
+    font-weight:600;
+
+    color:#7e22ce;
+}
+
+.btn-primary{
+
+    border:none;
+
+    padding:14px 18px;
+
+    border-radius:14px;
+
+    background:
+        linear-gradient(
+            135deg,
+            #ec4899,
+            #d946ef
+        );
+
+    color:white;
+
+    cursor:pointer;
+
+    font-weight:700;
+}
+
+/* ================= RESPONSIVE ================= */
+
+@media(max-width:768px){
+
+    .main-content{
+        padding:22px;
+    }
+
+    .top-navbar{
+
+        flex-direction:column;
+
+        align-items:stretch;
+    }
+
+    .search-wrapper{
+        width:100%;
+    }
+
+    .page-header{
+
+        flex-direction:column;
+
+        align-items:flex-start;
+
+        padding:28px;
+    }
+
+    .page-header h1{
+        font-size:26px;
+    }
+
+    .toolbar{
+
+        flex-direction:column;
+
+        align-items:stretch;
+    }
+
+    .filter-select{
+        width:100%;
+    }
+
+    .form-row{
+        grid-template-columns:1fr;
+    }
+}
+
+</style>
+</head>
+
+<body>
+
+<!-- OVERLAY -->
+<div class="sidebar-overlay"
+     id="sidebarOverlay"
+     onclick="toggleSidebar()"></div>
+
+<!-- SIDEBAR -->
+<aside class="admin-sidebar" id="adminSidebar">
+
+    <div class="sidebar-brand">
+
+        <div class="brand-logo">
+            <i class="fa-solid fa-capsules"></i>
+        </div>
+
+        <div>
+            <h2>Apotek Densut</h2>
+            <p>Modern Admin Dashboard</p>
+        </div>
+
+    </div>
+
+    <nav class="sidebar-menu">
+
+        <a href="dashboard.html" class="menu-item">
+            <i class="fa-solid fa-chart-pie"></i>
+            Dashboard
+        </a>
+
+        <a href="obat.html" class="menu-item active">
+            <i class="fa-solid fa-pills"></i>
+            Obat
+        </a>
+
+        <a href="resep.html" class="menu-item">
+            <i class="fa-solid fa-file-medical"></i>
+            Resep
+        </a>
+
+        <a href="pesanan.html" class="menu-item">
+            <i class="fa-solid fa-cart-shopping"></i>
+            Pesanan
+        </a>
+
+        <a href="laporan.html" class="menu-item">
+            <i class="fa-solid fa-chart-line"></i>
+            Laporan
+        </a>
+
+        <a href="feedback.html" class="menu-item">
+            <i class="fa-solid fa-comment-dots"></i>
+            Feedback
+        </a>
+
+        <a href="../login.html" class="menu-item logout">
+            <i class="fa-solid fa-right-from-bracket"></i>
+            Logout
+        </a>
+
+    </nav>
+
+</aside>
+
+<!-- CONTENT -->
+<div class="admin-container">
+
+<main class="main-content">
+
+<!-- TOPBAR -->
+<header class="top-navbar">
+
+    <div class="left-nav-group">
+
+        <button class="hamburger-btn"
+                onclick="toggleSidebar()">
+
+            <i class="fa-solid fa-bars"></i>
+        </button>
+
+        <button class="back-btn"
+                onclick="window.history.back()">
+
+            <i class="fa-solid fa-arrow-left"></i>
+        </button>
+
+    </div>
+
+    <div class="search-wrapper">
+
+        <span class="search-icon">
+            <i class="fa-solid fa-magnifying-glass"></i>
+        </span>
+
+        <input
+            type="text"
+            id="searchInput"
+            placeholder="Cari nama obat atau SKU..."
+            onkeyup="filterObat()"
+        />
+
+    </div>
+
+</header>
+
+<!-- HEADER -->
+<section class="page-header">
+
+    <div>
+
+        <h1>Data Obat Apotek 💊</h1>
+
+        <p>
+            Kelola stok, kategori, harga, dan informasi obat dengan tampilan modern,
+            estetik, dan profesional seperti dashboard utama Apotek Densut.
+        </p>
+
+    </div>
+
+    <a href="tambah-obat.html" class="btn-add-obat">
+
+        <i class="fa-solid fa-plus"></i>
+        Tambah Obat
+
+    </a>
+
+</section>
+
+<!-- TOOLBAR -->
+<section class="toolbar">
+
+    <select class="filter-select"
+            id="filterKategori"
+            onchange="filterObat()">
+
+        <option value="">Semua Kategori</option>
+        <option value="Obat Keras">Obat Keras</option>
+        <option value="Obat Bebas">Obat Bebas</option>
+        <option value="Resep Dokter">Resep Dokter</option>
+        <option value="Herbal">Herbal</option>
+        <option value="Suplemen">Suplemen & Vitamin</option>
+
+    </select>
+
+</section>
+
+<!-- ================= TABLE ================= -->
+<section class="medicine-card">
+
+    <table class="medicine-table">
+
+        <thead>
+
+            <tr>
+                <th>Informasi Obat</th>
+                <th>Kategori</th>
+                <th>Supplier</th>
+                <th>Harga Beli</th>
+                <th>Harga Jual</th>
+                <th>Stok</th>
+                <th>Kadaluarsa</th>
+                <th>Status</th>
+                <th>Aksi</th>
+            </tr>
+
+        </thead>
+
+        <tbody id="medicineTableBody"></tbody>
+
+    </table>
+
+</section>
+
+<!-- ================= MODAL ================= -->
+<div class="modal" id="modalEditObat">
+
+    <div class="modal-content">
+
+        <div class="modal-header">
+
+            <h2>Edit Data Obat</h2>
+
+            <button class="close-btn"
+                    onclick="tutupModalEdit()">
+
+                <i class="fa-solid fa-xmark"></i>
+
+            </button>
+
+        </div>
+
+        <form onsubmit="simpanPerubahanObat(event)">
+
+            <input type="hidden" id="editIndex">
+
+            <div class="form-group">
+
+                <label>Nama Obat</label>
+
+                <input type="text"
+                       id="editNama"
+                       class="form-control"
+                       required>
+
+            </div>
+
+            <div class="form-row">
+
+                <div class="form-group">
+
+                    <label>Kategori</label>
+
+                    <select id="editKategori"
+                            class="form-control">
+
+                        <option value="Obat Keras">Obat Keras</option>
+                        <option value="Obat Bebas">Obat Bebas</option>
+                        <option value="Resep Dokter">Resep Dokter</option>
+                        <option value="Herbal">Herbal</option>
+                        <option value="Suplemen">Suplemen & Vitamin</option>
+
+                    </select>
+
+                </div>
+
+                <div class="form-group">
+
+                    <label>SKU</label>
+
+                    <input type="text"
+                           id="editSku"
+                           class="form-control">
+
+                </div>
+
+            </div>
+
+            <!-- TAMBAHAN SUPPLIER -->
+            <div class="form-group">
+
+                <label>Supplier</label>
+
+                <input type="text"
+                       id="editSupplier"
+                       class="form-control"
+                       placeholder="Masukkan nama supplier">
+
+            </div>
+
+            <!-- TAMBAHAN HARGA BELI -->
+            <div class="form-row">
+
+                <div class="form-group">
+
+                    <label>Harga Beli</label>
+
+                    <input type="number"
+                           id="editHargaBeli"
+                           class="form-control"
+                           required>
+
+                </div>
+
+                <div class="form-group">
+
+                    <label>Harga Jual</label>
+
+                    <input type="number"
+                           id="editHarga"
+                           class="form-control"
+                           required>
+
+                </div>
+
+            </div>
+
+            <div class="form-row">
+
+                <div class="form-group">
+
+                    <label>Stok</label>
+
+                    <input type="number"
+                           id="editStok"
+                           class="form-control"
+                           required>
+
+                </div>
+
+                <div class="form-group">
+
+                    <label>Tanggal Kadaluarsa</label>
+
+                    <input type="date"
+                           id="editExpired"
+                           class="form-control"
+                           required>
+
+                </div>
+
+            </div>
+
+            <div class="form-row">
+
+                <div class="form-group">
+
+                    <label>Batch</label>
+
+                    <input type="text"
+                           id="editBatch"
+                           class="form-control">
+
+                </div>
+
+            </div>
+
+            <div class="form-group">
+
+                <label>Deskripsi</label>
+
+                <textarea
+                    id="editDeskripsi"
+                    class="form-control textarea-control"
+                ></textarea>
+
+            </div>
+
+            <div class="modal-actions">
+
+                <button type="button"
+                        class="btn-secondary"
+                        onclick="tutupModalEdit()">
+
+                    Batal
+
+                </button>
+
+                <button type="submit"
+                        class="btn-primary">
+
+                    Simpan Perubahan
+
+                </button>
+
+            </div>
+
+        </form>
+
+    </div>
+
+</div>
+
+<script>
+
+function toggleSidebar(){
+
+    const sidebar =
+        document.getElementById('adminSidebar');
+
+    const overlay =
+        document.getElementById('sidebarOverlay');
+
+    sidebar.classList.toggle('show-sidebar');
+
+    overlay.classList.toggle('show-overlay');
+}
+
+function formatTanggal(tanggal){
+
+    if(!tanggal) return '-';
+
+    const opsi = {
+        day:'2-digit',
+        month:'long',
+        year:'numeric'
+    };
+
+    return new Date(tanggal)
+        .toLocaleDateString('id-ID', opsi);
+}
+
+function loadObatData(){
+
+    const tableBody =
+        document.getElementById('medicineTableBody');
+
+    let daftarObat =
+        JSON.parse(localStorage.getItem('daftarObat')) || [];
+
+    if(daftarObat.length === 0){
+
+        tableBody.innerHTML = `
+            <tr>
+                <td colspan="9" class="empty-data">
+                    Belum ada data obat tersedia.
+                </td>
+            </tr>
+        `;
+
+        return;
+    }
+
+    daftarObat.sort((a,b)=>{
+        return new Date(a.expired) - new Date(b.expired);
+    });
+
+    let html = '';
+
+    daftarObat.forEach((obat,index)=>{
+
+        let stok = parseInt(obat.stok);
+
+        let statusClass = 'status-aman';
+        let statusText = `
+            <i class="fa-solid fa-circle-check"></i>
+            Aman
+        `;
+
+        if(stok === 0){
+
+            statusClass = 'status-habis';
+
+            statusText = `
+                <i class="fa-solid fa-circle-xmark"></i>
+                Habis
+            `;
+        }
+
+        else if(stok <= 15){
+
+            statusClass = 'status-kritis';
+
+            statusText = `
+                <i class="fa-solid fa-triangle-exclamation"></i>
+                Kritis
+            `;
+        }
+
+        let hargaFormatted =
+            parseInt(obat.harga || 0).toLocaleString('id-ID');
+
+        let hargaBeliFormatted =
+            parseInt(obat.hargaBeli || 0).toLocaleString('id-ID');
+
+        html += `
+            <tr>
+
+                <td>
+
+                    <div class="medicine-info">
+
+                        <img
+                            src="${obat.gambar || 'https://via.placeholder.com/100'}"
+                            class="medicine-img"
+                        >
+
+                        <div>
+
+                            <div class="medicine-name">
+                                ${obat.nama}
+                            </div>
+
+                            <div class="medicine-sku">
+                                SKU :
+                                ${obat.sku || 'SKU-00'+(index+1)}
+                            </div>
+
+                        </div>
+
+                    </div>
+
+                </td>
+
+                <td>${obat.kategori}</td>
+
+                <td>
+                    ${obat.supplier || '-'}
+                </td>
+
+                <td>
+                    <strong>
+                        Rp ${hargaBeliFormatted}
+                    </strong>
+                </td>
+
+                <td>
+                    <strong>
+                        Rp ${hargaFormatted}
+                    </strong>
+                </td>
+
+                <td>${obat.stok} Unit</td>
+
+                <td>
+                    <span class="expired-text">
+                        ${formatTanggal(obat.expired)}
+                    </span>
+                </td>
+
+                <td>
+                    <span class="status-badge ${statusClass}">
+                        ${statusText}
+                    </span>
+                </td>
+
+                <td>
+
+                    <div class="action-btns">
+
+                        <button
+                            class="btn-action btn-edit"
+                            onclick="bukaModalEdit(${index})"
+                        >
+                            <i class="fa-solid fa-pen"></i>
+                        </button>
+
+                        <button
+                            class="btn-action btn-delete"
+                            onclick="hapusObat(${index})"
+                        >
+                            <i class="fa-solid fa-trash"></i>
+                        </button>
+
+                    </div>
+
+                </td>
+
+            </tr>
+        `;
+    });
+
+    tableBody.innerHTML = html;
+}
+
+function bukaModalEdit(index){
+
+    let daftarObat =
+        JSON.parse(localStorage.getItem('daftarObat')) || [];
+
+    let obat = daftarObat[index];
+
+    document.getElementById('editIndex').value = index;
+    document.getElementById('editNama').value = obat.nama;
+    document.getElementById('editKategori').value = obat.kategori;
+    document.getElementById('editSku').value = obat.sku;
+
+    document.getElementById('editSupplier').value =
+        obat.supplier || '';
+
+    document.getElementById('editHargaBeli').value =
+        obat.hargaBeli || '';
+
+    document.getElementById('editHarga').value = obat.harga;
+    document.getElementById('editStok').value = obat.stok;
+    document.getElementById('editExpired').value = obat.expired;
+    document.getElementById('editBatch').value = obat.batch || '';
+    document.getElementById('editDeskripsi').value = obat.deskripsi || '';
+
+    document
+        .getElementById('modalEditObat')
+        .classList.add('show');
+}
+
+function tutupModalEdit(){
+
+    document
+        .getElementById('modalEditObat')
+        .classList.remove('show');
+}
+
+function simpanPerubahanObat(event){
+
+    event.preventDefault();
+
+    let daftarObat =
+        JSON.parse(localStorage.getItem('daftarObat')) || [];
+
+    let index =
+        document.getElementById('editIndex').value;
+
+    daftarObat[index].nama =
+        document.getElementById('editNama').value;
+
+    daftarObat[index].kategori =
+        document.getElementById('editKategori').value;
+
+    daftarObat[index].sku =
+        document.getElementById('editSku').value;
+
+    daftarObat[index].supplier =
+        document.getElementById('editSupplier').value;
+
+    daftarObat[index].hargaBeli =
+        document.getElementById('editHargaBeli').value;
+
+    daftarObat[index].harga =
+        document.getElementById('editHarga').value;
+
+    daftarObat[index].stok =
+        document.getElementById('editStok').value;
+
+    daftarObat[index].expired =
+        document.getElementById('editExpired').value;
+
+    daftarObat[index].batch =
+        document.getElementById('editBatch').value;
+
+    daftarObat[index].deskripsi =
+        document.getElementById('editDeskripsi').value;
+
+    localStorage.setItem(
+        'daftarObat',
+        JSON.stringify(daftarObat)
+    );
+
+    alert('Data obat berhasil diperbarui ✨');
+
+    tutupModalEdit();
+
+    loadObatData();
+}
+
+function hapusObat(index){
+
+    if(confirm('Yakin ingin menghapus obat ini?')){
+
+        let daftarObat =
+            JSON.parse(localStorage.getItem('daftarObat')) || [];
+
+        daftarObat.splice(index,1);
+
+        localStorage.setItem(
+            'daftarObat',
+            JSON.stringify(daftarObat)
+        );
+
+        loadObatData();
+    }
+}
+
+function filterObat(){
+
+    let searchVal =
+        document.getElementById('searchInput')
+        .value.toLowerCase();
+
+    let kategoriVal =
+        document.getElementById('filterKategori')
+        .value.toLowerCase();
+
+    let table =
+        document.getElementById('medicineTableBody');
+
+    let tr = table.getElementsByTagName('tr');
+
+    for(let i=0;i<tr.length;i++){
+
+        if(
+            tr[i]
+            .getElementsByClassName('medicine-name')
+            .length === 0
+        ) continue;
+
+        let nama =
+            tr[i]
+            .getElementsByClassName('medicine-name')[0]
+            .textContent.toLowerCase();
+
+        let sku =
+            tr[i]
+            .getElementsByClassName('medicine-sku')[0]
+            .textContent.toLowerCase();
+
+        let kategori =
+            tr[i]
+            .getElementsByTagName('td')[1]
+            .textContent.toLowerCase();
+        
+        let hargaFormatted =
+            parseInt(obat.harga).toLocaleString('id-ID');
+
+        let hargaBeliFormatted =
+            parseInt(obat.harga_beli || 0).toLocaleString('id-ID');
+
+        let cocokSearch =
+            nama.includes(searchVal) ||
+            sku.includes(searchVal);
+
+        let cocokKategori =
+            kategoriVal === '' ||
+            kategori.includes(kategoriVal);
+
+        if(cocokSearch && cocokKategori){
+
+            tr[i].style.display = '';
+
+        }else{
+
+            tr[i].style.display = 'none';
+        }
+    }
+}
+
+window.onload = loadObatData;
+
+</script>
+
+</body>
+</html>

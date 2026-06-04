@@ -1,0 +1,524 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Detail Obat - Apotek Densut</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+<style>
+
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+font-family:'Inter',sans-serif;
+}
+
+body{
+background:
+radial-gradient(circle at top left,#f5d0fe,transparent 30%),
+radial-gradient(circle at top right,#fbcfe8,transparent 35%),
+linear-gradient(180deg,#faf5ff,#ffffff);
+
+color:#4c1d95;
+}
+
+/* NAVBAR */
+
+.navbar{
+height:80px;
+background:white;
+display:flex;
+justify-content:space-between;
+align-items:center;
+padding:0 60px;
+
+box-shadow:0 5px 20px rgba(0,0,0,.05);
+
+position:sticky;
+top:0;
+z-index:100;
+}
+
+.logo{
+font-size:24px;
+font-weight:800;
+color:#9333ea;
+}
+
+.nav-menu{
+display:flex;
+gap:20px;
+}
+
+.nav-menu a{
+text-decoration:none;
+font-weight:600;
+color:#666;
+transition:.3s;
+}
+
+.nav-menu a:hover,
+.nav-menu a.active{
+color:#9333ea;
+}
+
+/* CONTAINER */
+
+.container{
+max-width:1400px;
+margin:auto;
+padding:35px;
+}
+
+/* BREADCRUMB */
+
+.breadcrumb{
+margin-bottom:25px;
+font-size:14px;
+}
+
+.breadcrumb a{
+text-decoration:none;
+color:#9333ea;
+font-weight:600;
+}
+
+/* DETAIL */
+
+.detail-wrapper{
+display:grid;
+grid-template-columns:450px 1fr;
+gap:35px;
+align-items:start;
+}
+
+/* IMAGE */
+
+.image-card{
+background:white;
+border-radius:28px;
+padding:25px;
+
+box-shadow:
+0 10px 30px rgba(0,0,0,.06);
+}
+
+.image-card img{
+width:100%;
+height:420px;
+object-fit:cover;
+border-radius:22px;
+background:#faf5ff;
+}
+
+/* INFO */
+
+.info-card{
+background:white;
+border-radius:28px;
+padding:30px;
+
+box-shadow:
+0 10px 30px rgba(0,0,0,.06);
+}
+
+.badge{
+display:inline-block;
+
+padding:8px 16px;
+
+border-radius:30px;
+
+background:#f3e8ff;
+color:#9333ea;
+
+font-size:12px;
+font-weight:700;
+
+margin-bottom:15px;
+}
+
+.info-card h1{
+font-size:36px;
+font-weight:800;
+margin-bottom:10px;
+}
+
+.subtitle{
+color:#777;
+margin-bottom:20px;
+}
+
+.price{
+font-size:34px;
+font-weight:800;
+color:#9333ea;
+margin-bottom:20px;
+}
+
+.stock{
+display:inline-flex;
+align-items:center;
+gap:8px;
+
+padding:10px 16px;
+
+border-radius:14px;
+
+background:#ecfdf5;
+color:#059669;
+
+font-weight:700;
+
+margin-bottom:25px;
+}
+
+/* INFO GRID */
+
+.info-grid{
+display:grid;
+grid-template-columns:repeat(2,1fr);
+gap:15px;
+margin-bottom:25px;
+}
+
+.info-box{
+background:#faf5ff;
+padding:16px;
+border-radius:16px;
+}
+
+.info-box span{
+font-size:12px;
+color:#888;
+display:block;
+margin-bottom:5px;
+}
+
+.info-box strong{
+font-size:14px;
+}
+
+/* DESCRIPTION */
+
+.section{
+margin-top:25px;
+}
+
+.section h3{
+margin-bottom:10px;
+font-size:18px;
+}
+
+.section p{
+line-height:1.8;
+color:#666;
+}
+
+/* BUTTONS */
+
+.action-buttons{
+display:flex;
+gap:15px;
+margin-top:30px;
+}
+
+.btn-cart{
+flex:1;
+
+padding:16px;
+
+border:none;
+border-radius:16px;
+
+background:#ede9fe;
+color:#7c3aed;
+
+font-size:15px;
+font-weight:700;
+
+cursor:pointer;
+}
+
+.btn-buy{
+flex:1;
+
+padding:16px;
+
+border:none;
+border-radius:16px;
+
+background:
+linear-gradient(
+135deg,
+#9333ea,
+#ec4899
+);
+
+color:white;
+
+font-size:15px;
+font-weight:700;
+
+cursor:pointer;
+}
+
+/* RELATED */
+
+.related-title{
+margin-top:45px;
+margin-bottom:20px;
+font-size:26px;
+font-weight:800;
+}
+
+.related-grid{
+display:grid;
+grid-template-columns:repeat(4,1fr);
+gap:20px;
+}
+
+.related-card{
+background:white;
+border-radius:22px;
+overflow:hidden;
+
+box-shadow:
+0 10px 25px rgba(0,0,0,.06);
+}
+
+.related-card img{
+width:100%;
+height:180px;
+object-fit:cover;
+}
+
+.related-body{
+padding:15px;
+}
+
+.related-body h4{
+margin-bottom:5px;
+}
+
+.related-price{
+font-weight:800;
+color:#9333ea;
+margin-top:8px;
+}
+
+/* RESPONSIVE */
+
+@media(max-width:1000px){
+
+.detail-wrapper{
+grid-template-columns:1fr;
+}
+
+.related-grid{
+grid-template-columns:repeat(2,1fr);
+}
+
+}
+
+@media(max-width:768px){
+
+.navbar{
+padding:0 20px;
+}
+
+.nav-menu{
+display:none;
+}
+
+.container{
+padding:20px;
+}
+
+.related-grid{
+grid-template-columns:1fr;
+}
+
+.info-grid{
+grid-template-columns:1fr;
+}
+
+.action-buttons{
+flex-direction:column;
+}
+
+}
+
+</style>
+</head>
+
+<body>
+
+<nav class="navbar">
+
+<div class="logo">
+<i class="fa-solid fa-capsules"></i>
+Apotek Densut
+</div>
+
+<div class="nav-menu">
+<a href="dashboard.html">Home</a>
+<a href="obat.html" class="active">Obat</a>
+<a href="resep.html">Resep</a>
+<a href="keranjang.html">Keranjang</a>
+<a href="riwayat.html">Riwayat</a>
+</div>
+
+</nav>
+
+<div class="container">
+
+<div class="breadcrumb">
+<a href="dashboard.html">Home</a>
+/
+<a href="obat.html">Obat</a>
+/
+ Paracetamol
+</div>
+
+<div class="detail-wrapper">
+
+<div class="image-card">
+<img src="../assets/images/paracetamol.jpeg" alt="Paracetamol">
+</div>
+
+<div class="info-card">
+
+<div class="badge">
+Obat Terlaris
+</div>
+
+<h1>Paracetamol</h1>
+
+<p class="subtitle">
+Pereda demam dan nyeri ringan hingga sedang.
+</p>
+
+<div class="price">
+Rp 5.000
+</div>
+
+<div class="stock">
+<i class="fa-solid fa-circle-check"></i>
+Stok Tersedia (120)
+</div>
+
+<div class="info-grid">
+
+<div class="info-box">
+<span>Kategori</span>
+<strong>Obat Demam</strong>
+</div>
+
+<div class="info-box">
+<span>Bentuk</span>
+<strong>Tablet</strong>
+</div>
+
+<div class="info-box">
+<span>Dosis</span>
+<strong>500 mg</strong>
+</div>
+
+<div class="info-box">
+<span>Produsen</span>
+<strong>Kimia Farma</strong>
+</div>
+
+</div>
+
+<div class="section">
+<h3>Deskripsi Obat</h3>
+
+<p>
+Paracetamol digunakan untuk membantu meredakan demam,
+sakit kepala, nyeri otot, sakit gigi, dan berbagai keluhan
+nyeri ringan hingga sedang lainnya.
+</p>
+</div>
+
+<div class="section">
+<h3>Aturan Pakai</h3>
+
+<p>
+Dewasa: 1-2 tablet, 3-4 kali sehari setelah makan.
+Jangan melebihi dosis yang dianjurkan.
+</p>
+</div>
+
+<div class="action-buttons">
+
+<button class="btn-cart">
+<i class="fa-solid fa-cart-plus"></i>
+Tambah Keranjang
+</button>
+
+<button class="btn-buy">
+<i class="fa-solid fa-bag-shopping"></i>
+Beli Sekarang
+</button>
+
+</div>
+
+</div>
+
+</div>
+
+<h2 class="related-title">
+🔥 Produk Terkait
+</h2>
+
+<div class="related-grid">
+
+<div class="related-card">
+<img src="../assets/images/rivanol.jpeg">
+<div class="related-body">
+<h4>Rivanol</h4>
+<p>Pembersih Luka</p>
+<div class="related-price">Rp 12.000</div>
+</div>
+</div>
+
+<div class="related-card">
+<img src="../assets/images/paracetamol.jpeg">
+<div class="related-body">
+<h4>Vitamin C</h4>
+<p>Menjaga Imunitas</p>
+<div class="related-price">Rp 8.000</div>
+</div>
+</div>
+
+<div class="related-card">
+<img src="../assets/images/rivanol.jpeg">
+<div class="related-body">
+<h4>Antasida</h4>
+<p>Obat Lambung</p>
+<div class="related-price">Rp 6.000</div>
+</div>
+</div>
+
+<div class="related-card">
+<img src="../assets/images/paracetamol.jpeg">
+<div class="related-body">
+<h4>OBH</h4>
+<p>Obat Batuk</p>
+<div class="related-price">Rp 14.000</div>
+</div>
+</div>
+
+</div>
+
+</div>
+
+</body>
+</html>

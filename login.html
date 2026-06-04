@@ -1,0 +1,205 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Login - Apotek Densut</title>
+
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="assets/css/style.css">
+
+    <style>
+
+    :root{
+        --primary:#ec4899;
+        --primary2:#d946ef;
+        --purple:#9333ea;
+        --text:#4c1d95;
+        --glass:rgba(255,255,255,.65);
+        --shadow:0 25px 70px rgba(147,51,234,.25);
+    }
+
+    *{
+        margin:0;
+        padding:0;
+        box-sizing:border-box;
+        font-family:'Inter',sans-serif;
+    }
+
+    body.auth-page{
+        min-height:100vh;
+        display:flex;
+        justify-content:center;
+        align-items:center;
+
+        background:
+            radial-gradient(circle at top left,#ffd1e8 0%,transparent 35%),
+            radial-gradient(circle at bottom right,#e9d5ff 0%,transparent 40%),
+            linear-gradient(135deg,#fff0f6,#fdf4ff,#f5f3ff);
+    }
+
+    /* CONTAINER */
+    .auth-container{
+        width:100%;
+        max-width:420px;
+        padding:20px;
+    }
+
+    /* CARD GLASS */
+    .auth-box{
+        background:var(--glass);
+        backdrop-filter:blur(18px);
+        border-radius:28px;
+        padding:32px;
+        box-shadow:var(--shadow);
+        border:1px solid rgba(255,255,255,.4);
+    }
+
+    /* HEADER */
+    .auth-header{
+        text-align:center;
+        margin-bottom:26px;
+    }
+
+    .logo{
+        font-size:22px;
+        font-weight:800;
+        text-decoration:none;
+        color:var(--purple);
+        display:block;
+        margin-bottom:10px;
+    }
+
+    .logo span{
+        color:var(--primary);
+    }
+
+    .auth-header h2{
+        font-size:22px;
+        color:var(--text);
+        font-weight:800;
+    }
+
+    .auth-header p{
+        font-size:13px;
+        color:#a855f7;
+        margin-top:6px;
+    }
+
+    /* INPUT */
+    .input-group{
+        margin-bottom:16px;
+    }
+
+    .input-group label{
+        display:block;
+        font-size:13px;
+        font-weight:600;
+        color:#6b21a8;
+        margin-bottom:6px;
+    }
+
+    .input-group input{
+        width:100%;
+        padding:14px 16px;
+        border-radius:16px;
+        border:1px solid #f3d4ea;
+        outline:none;
+        background:white;
+        transition:.25s ease;
+    }
+
+    .input-group input:focus{
+        border-color:#ec4899;
+        box-shadow:0 0 0 4px rgba(236,72,153,.12);
+    }
+
+    /* BUTTON */
+    .btn-primary{
+        width:100%;
+        padding:14px;
+        border:none;
+        border-radius:16px;
+
+        background:linear-gradient(135deg,#ec4899,#d946ef,#9333ea);
+        color:white;
+        font-weight:700;
+        cursor:pointer;
+        transition:.3s ease;
+        margin-top:10px;
+    }
+
+    .btn-primary:hover{
+        transform:translateY(-2px);
+        box-shadow:0 20px 50px rgba(236,72,153,.25);
+    }
+
+    /* FOOTER */
+    .auth-footer{
+        text-align:center;
+        margin-top:18px;
+        font-size:13px;
+        color:#6b21a8;
+    }
+
+    .auth-footer a{
+        color:#ec4899;
+        font-weight:700;
+        text-decoration:none;
+    }
+
+    .auth-footer a:hover{
+        text-decoration:underline;
+    }
+
+    </style>
+</head>
+
+<body class="auth-page">
+
+<div class="auth-container">
+
+    <div class="auth-box">
+
+        <div class="auth-header">
+            <a href="#" class="logo">
+                Apotek<span>Densut</span>
+            </a>
+
+            <h2>Selamat Datang</h2>
+            <p>Silakan masuk ke akun Anda</p>
+        </div>
+
+        <div class="auth-form">
+
+            <div class="input-group">
+                <label>Email</label>
+                <input type="email" id="email" placeholder="Masukkan email anda" required>
+            </div>
+
+            <div class="input-group">
+                <label>Password</label>
+                <input type="password" id="password" placeholder="Masukkan password anda" required>
+            </div>
+
+            <button class="btn-primary" onclick="login()">
+                Masuk Sekarang
+            </button>
+
+        </div>
+
+        <div class="auth-footer">
+            <p>
+                Belum punya akun?
+                <a href="register.html">Daftar di sini</a>
+            </p>
+        </div>
+
+    </div>
+
+</div>
+
+<script src="assets/js/auth.js"></script>
+
+</body>
+</html>

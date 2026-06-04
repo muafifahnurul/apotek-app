@@ -1,0 +1,909 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+    <title>Tambah Obat - Apotek Densut</title>
+
+    <!-- FONT -->
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&family=Outfit:wght@500;600;700;800&display=swap" rel="stylesheet">
+
+    <!-- ICON -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css"/>
+
+    <style>
+
+        :root{
+
+            --bg:#fff8fd;
+            --bg2:#fdf4ff;
+
+            --primary:#ec4899;
+            --primary2:#d946ef;
+            --primary3:#8b5cf6;
+
+            --white:#ffffff;
+
+            --text:#4c1d95;
+            --muted:#a855f7;
+
+            --border:#f3d4ea;
+
+            --card:rgba(255,255,255,.82);
+            --glass:rgba(255,255,255,.82);
+
+            --shadow:
+                0 15px 40px rgba(217,70,239,.12);
+
+            --input:#ffffff;
+            --input-border:#f3d4ea;
+        }
+
+        *{
+            margin:0;
+            padding:0;
+            box-sizing:border-box;
+        }
+
+        body{
+            font-family:'Poppins',sans-serif;
+            min-height:100vh;
+            overflow-x:hidden;
+            color:var(--text);
+
+            background:
+                radial-gradient(circle at top left,#ffe4f1 0%,transparent 25%),
+                radial-gradient(circle at bottom right,#f5d0fe 0%,transparent 30%),
+                linear-gradient(
+                    135deg,
+                    #fff8fc,
+                    #faf5ff,
+                    #fdf4ff
+                );
+        }
+
+        .admin-container{
+            width:100%;
+            min-height:100vh;
+            padding:40px 22px;
+        }
+
+        .main-content{
+            max-width:1000px;
+            margin:auto;
+        }
+
+        .top-section{
+            display:flex;
+            align-items:center;
+            gap:18px;
+            margin-bottom:30px;
+        }
+
+        .btn-back{
+            width:56px;
+            height:56px;
+            border:none;
+            border-radius:18px;
+
+            background:rgba(255,255,255,.78);
+
+            display:flex;
+            align-items:center;
+            justify-content:center;
+
+            text-decoration:none;
+            color:#d946ef;
+            font-size:18px;
+
+            backdrop-filter:blur(10px);
+
+            border:1px solid rgba(255,255,255,.5);
+
+            box-shadow:var(--shadow);
+
+            transition:.3s ease;
+        }
+
+        .btn-back:hover{
+            transform:translateY(-3px);
+
+            background:
+                linear-gradient(
+                    135deg,
+                    #ec4899,
+                    #d946ef
+                );
+
+            color:white;
+        }
+
+        .page-header{
+            flex:1;
+        }
+
+        .page-header h1{
+            font-family:'Outfit',sans-serif;
+            font-size:36px;
+            font-weight:800;
+            margin-bottom:8px;
+            letter-spacing:.3px;
+            color:#6b21a8;
+        }
+
+        .page-header p{
+            font-size:14px;
+            color:#9333ea;
+            line-height:1.8;
+            max-width:700px;
+        }
+
+        .form-card{
+            background:rgba(255,255,255,.82);
+
+            backdrop-filter:blur(18px);
+
+            border:1px solid rgba(255,255,255,.5);
+
+            border-radius:32px;
+
+            padding:35px;
+
+            box-shadow:var(--shadow);
+        }
+
+        .section-title{
+            display:flex;
+            align-items:center;
+            gap:14px;
+            margin-bottom:30px;
+        }
+
+        .section-icon{
+            width:52px;
+            height:52px;
+            border-radius:18px;
+
+            display:flex;
+            align-items:center;
+            justify-content:center;
+
+            background:
+                linear-gradient(
+                    135deg,
+                    #ec4899,
+                    #d946ef
+                );
+
+            color:white;
+            font-size:18px;
+
+            box-shadow:
+                0 12px 25px rgba(236,72,153,.25);
+        }
+
+        .section-title h2{
+            font-size:23px;
+            font-family:'Outfit',sans-serif;
+            font-weight:800;
+            color:#6b21a8;
+        }
+
+        .section-title p{
+            font-size:13px;
+            color:#a855f7;
+            margin-top:4px;
+        }
+
+        .form-group{
+            margin-bottom:24px;
+        }
+
+        .form-group label{
+            display:block;
+            margin-bottom:10px;
+
+            font-size:13px;
+            font-weight:700;
+
+            color:#7e22ce;
+            letter-spacing:.3px;
+        }
+
+        .form-group label span{
+            color:#ef4444;
+        }
+
+        .form-row{
+            display:grid;
+            grid-template-columns:1fr 1fr;
+            gap:22px;
+        }
+
+        .input-wrapper{
+            position:relative;
+        }
+
+        .input-wrapper i{
+            position:absolute;
+            left:18px;
+            top:18px;
+
+            color:#c026d3;
+            font-size:14px;
+        }
+
+        .form-control{
+            width:100%;
+
+            border:none;
+            outline:none;
+
+            background:white;
+
+            padding:15px 18px;
+
+            border-radius:18px;
+
+            border:1px solid #f3d4ea;
+
+            font-size:14px;
+            color:#6b21a8;
+
+            transition:.25s ease;
+        }
+
+        .form-control::placeholder{
+            color:#c084fc;
+        }
+
+        .form-control-icon{
+            padding-left:50px;
+        }
+
+        .form-control:focus{
+            border-color:#f9a8d4;
+
+            box-shadow:
+                0 0 0 4px rgba(236,72,153,.08);
+        }
+
+        select.form-control{
+            cursor:pointer;
+        }
+
+        .textarea-control{
+            min-height:130px;
+            resize:vertical;
+            line-height:1.7;
+        }
+
+        .info-expired{
+            margin-top:12px;
+
+            background:
+                linear-gradient(
+                    135deg,
+                    #fff1f2,
+                    #fdf4ff
+                );
+
+            border:1px solid #fbcfe8;
+
+            padding:15px 18px;
+
+            border-radius:18px;
+
+            font-size:13px;
+            color:#7e22ce;
+            line-height:1.8;
+
+            display:flex;
+            gap:12px;
+            align-items:flex-start;
+        }
+
+        .info-expired i{
+            margin-top:2px;
+            color:#ec4899;
+        }
+
+        /* ================= UPLOAD ================= */
+
+        .upload-zone{
+            border:2px dashed #f5b4dc;
+
+            border-radius:24px;
+
+            padding:38px 20px;
+
+            background:#fff7fb;
+
+            text-align:center;
+
+            cursor:pointer;
+
+            transition:.3s ease;
+        }
+
+        .upload-zone:hover{
+            border-color:#ec4899;
+
+            background:#fff1f8;
+
+            transform:translateY(-2px);
+        }
+
+        .upload-zone i{
+            font-size:36px;
+            color:#ec4899;
+            margin-bottom:14px;
+        }
+
+        .upload-zone h3{
+            font-size:16px;
+            margin-bottom:8px;
+            font-weight:700;
+            color:#6b21a8;
+        }
+
+        .upload-zone p{
+            font-size:13px;
+            color:#9333ea;
+            line-height:1.8;
+        }
+
+        /* ================= PREVIEW ================= */
+
+        .preview-wrapper{
+            display:none;
+            margin-top:24px;
+            text-align:center;
+        }
+
+        .preview-wrapper img{
+            width:180px;
+            height:180px;
+
+            object-fit:cover;
+
+            border-radius:24px;
+
+            border:4px solid #f5d0fe;
+
+            box-shadow:var(--shadow);
+        }
+
+        .preview-wrapper h4{
+            margin-top:12px;
+            color:#7e22ce;
+            font-size:14px;
+        }
+
+        .form-actions{
+            display:flex;
+            justify-content:flex-end;
+            gap:14px;
+
+            margin-top:35px;
+            padding-top:26px;
+
+            border-top:1px solid #f5d0fe;
+        }
+
+        .btn-cancel{
+            padding:14px 22px;
+
+            border-radius:16px;
+
+            text-decoration:none;
+
+            background:#fdf2f8;
+
+            color:#7e22ce;
+
+            font-size:14px;
+            font-weight:600;
+
+            border:1px solid #f5d0fe;
+
+            transition:.25s ease;
+        }
+
+        .btn-cancel:hover{
+            background:#fae8ff;
+        }
+
+        .btn-submit{
+            border:none;
+
+            padding:14px 24px;
+
+            border-radius:16px;
+
+            background:
+                linear-gradient(
+                    135deg,
+                    #ec4899,
+                    #d946ef
+                );
+
+            color:white;
+
+            font-size:14px;
+            font-weight:700;
+
+            cursor:pointer;
+
+            display:flex;
+            align-items:center;
+            gap:10px;
+
+            box-shadow:
+                0 15px 25px rgba(217,70,239,.22);
+
+            transition:.25s ease;
+        }
+
+        .btn-submit:hover{
+            transform:translateY(-2px);
+        }
+
+        @media(max-width:768px){
+
+            .admin-container{
+                padding:22px 16px;
+            }
+
+            .page-header h1{
+                font-size:28px;
+            }
+
+            .form-card{
+                padding:24px;
+                border-radius:24px;
+            }
+
+            .form-row{
+                grid-template-columns:1fr;
+                gap:0;
+            }
+
+            .form-actions{
+                flex-direction:column;
+            }
+
+            .btn-cancel,
+            .btn-submit{
+                width:100%;
+                justify-content:center;
+            }
+
+            .top-section{
+                align-items:flex-start;
+            }
+        }
+
+    </style>
+</head>
+
+<body>
+
+<div class="admin-container">
+
+<main class="main-content">
+
+<div class="top-section">
+
+    <a href="obat.html" class="btn-back">
+        <i class="fa-solid fa-arrow-left"></i>
+    </a>
+
+    <div class="page-header">
+
+        <h1>Tambah Obat Baru</h1>
+
+        <p>
+            Masukkan detail informasi obat baru ke dalam sistem katalog Apotek Densut dengan tema modern dan estetik.
+        </p>
+
+    </div>
+
+</div>
+
+<div class="form-card">
+
+<div class="section-title">
+
+    <div class="section-icon">
+        <i class="fa-solid fa-capsules"></i>
+    </div>
+
+    <div>
+        <h2>Form Data Obat</h2>
+        <p>Lengkapi informasi obat dengan benar</p>
+    </div>
+
+</div>
+
+<form id="formTambahObat">
+
+    <!-- NAMA -->
+    <div class="form-group">
+
+        <label>Nama Obat <span>*</span></label>
+
+        <div class="input-wrapper">
+
+            <i class="fa-solid fa-capsules"></i>
+
+            <input
+                type="text"
+                id="namaObat"
+                class="form-control form-control-icon"
+                placeholder="Contoh: Amoxicillin 500mg"
+                required
+            >
+
+        </div>
+
+    </div>
+
+    <!-- KATEGORI & SKU -->
+    <div class="form-row">
+
+        <div class="form-group">
+
+            <label>Kategori Obat <span>*</span></label>
+
+            <select class="form-control" id="kategoriObat" required>
+
+                <option value="">Pilih Kategori</option>
+                <option>Obat Bebas</option>
+                <option>Obat Keras</option>
+                <option>Resep Dokter</option>
+                <option>Herbal</option>
+                <option>Suplemen</option>
+
+            </select>
+
+        </div>
+
+        <div class="form-group">
+
+            <label>Kode SKU / Barcode</label>
+
+            <div class="input-wrapper">
+
+                <i class="fa-solid fa-barcode"></i>
+
+                <input
+                    type="text"
+                    id="skuObat"
+                    class="form-control form-control-icon"
+                    placeholder="Kosongkan jika otomatis"
+                >
+
+            </div>
+
+        </div>
+
+    </div>
+
+    <!-- HARGA -->
+    <div class="form-row">
+
+        <div class="form-group">
+
+            <label>Harga Beli (Rp) <span>*</span></label>
+
+            <div class="input-wrapper">
+
+                <i class="fa-solid fa-money-bill-trend-up"></i>
+
+                <input
+                    type="number"
+                    id="hargaBeli"
+                    class="form-control form-control-icon"
+                    required
+                >
+
+            </div>
+
+        </div>
+
+        <div class="form-group">
+
+            <label>Harga Jual (Rp) <span>*</span></label>
+
+            <div class="input-wrapper">
+
+                <i class="fa-solid fa-money-bill-wave"></i>
+
+                <input
+                    type="number"
+                    id="hargaJual"
+                    class="form-control form-control-icon"
+                    required
+                >
+
+            </div>
+
+        </div>
+
+    </div>
+
+    <!-- SUPPLIER & STOK -->
+     <div class="form-row">
+
+        <div class="form-group">
+
+            <label>Supplier Obat <span>*</span></label>
+
+            <select class="form-control" id="supplierObat" required>
+
+                <option value="">Pilih Supplier</option>
+                <option>Triputra Mandiri Distribusi</option>
+                <option>Trisapta Jaya</option>
+                <option>Tempo</option>
+
+            </select>
+
+        </div>
+
+        <div class="form-group">
+
+            <label>Jumlah Stok Awal <span>*</span></label>
+
+            <div class="input-wrapper">
+
+                <i class="fa-solid fa-boxes-stacked"></i>
+
+                <input
+                    type="number"
+                    id="stokObat"
+                    class="form-control form-control-icon"
+                    required
+                >
+
+            </div>
+
+        </div>
+
+    </div>
+
+    <!-- EXPIRED -->
+    <div class="form-row">
+
+        <div class="form-group">
+
+            <label>Tanggal Kadaluarsa <span>*</span></label>
+
+            <div class="input-wrapper">
+
+                <i class="fa-solid fa-calendar-days"></i>
+
+                <input
+                    type="date"
+                    id="expiredObat"
+                    class="form-control form-control-icon"
+                    required
+                >
+
+            </div>
+
+        </div>
+
+        <div class="form-group">
+
+            <label>Nomor Batch</label>
+
+            <div class="input-wrapper">
+
+                <i class="fa-solid fa-layer-group"></i>
+
+                <input
+                    type="text"
+                    id="batchObat"
+                    class="form-control form-control-icon"
+                    placeholder="Contoh: BT-2026-001"
+                >
+
+            </div>
+
+        </div>
+
+    </div>
+
+    <!-- INFO -->
+    <div class="info-expired">
+
+        <i class="fa-solid fa-circle-info"></i>
+
+        <div>
+            Sistem akan membantu menghitung estimasi keuntungan berdasarkan harga beli dan harga jual obat.
+        </div>
+
+    </div>
+
+    <!-- DESKRIPSI -->
+    <div class="form-group" style="margin-top:24px;">
+
+        <label>Deskripsi / Informasi Obat</label>
+
+        <div class="input-wrapper">
+
+            <i class="fa-solid fa-notes-medical"></i>
+
+            <textarea
+                id="deskripsiObat"
+                class="form-control form-control-icon textarea-control"
+                placeholder="Masukkan deskripsi obat..."
+            ></textarea>
+
+        </div>
+
+    </div>
+
+    <!-- FOTO -->
+    <div class="form-group">
+
+        <label>Foto Obat</label>
+
+        <!-- INPUT FILE -->
+        <input
+            type="file"
+            id="uploadFoto"
+            accept="image/*"
+            hidden
+        >
+
+        <!-- UPLOAD ZONE -->
+        <div class="upload-zone" onclick="document.getElementById('uploadFoto').click()">
+
+            <i class="fa-solid fa-cloud-arrow-up"></i>
+
+            <h3>Upload Foto Obat</h3>
+
+            <p>
+                Klik untuk memilih foto dari galeri / device
+            </p>
+
+        </div>
+
+        <!-- PREVIEW -->
+        <div class="preview-wrapper" id="previewWrapper">
+
+            <img id="previewImage" src="" alt="Preview Foto">
+
+            <h4 id="namaFile"></h4>
+
+        </div>
+
+    </div>
+
+    <!-- ACTION -->
+    <div class="form-actions">
+
+        <a href="obat.html" class="btn-cancel">
+            Batal
+        </a>
+
+        <button type="submit" class="btn-submit">
+
+            <i class="fa-solid fa-floppy-disk"></i>
+
+            Simpan Data Obat
+
+        </button>
+
+    </div>
+
+</form>
+
+</div>
+
+</main>
+
+</div>
+
+<script>
+
+let gambarBase64 = "";
+
+/* ================= UPLOAD FOTO ================= */
+
+document
+.getElementById('uploadFoto')
+.addEventListener('change', function(event){
+
+    const file = event.target.files[0];
+
+    if(!file) return;
+
+    // VALIDASI FILE
+    if(!file.type.startsWith('image/')){
+
+        alert('File harus berupa gambar!');
+        return;
+    }
+
+    const reader = new FileReader();
+
+    reader.onload = function(e){
+
+        gambarBase64 = e.target.result;
+
+        document.getElementById('previewImage').src = gambarBase64;
+
+        document.getElementById('previewWrapper').style.display = 'block';
+
+        document.getElementById('namaFile').innerText = file.name;
+    };
+
+    reader.readAsDataURL(file);
+});
+
+/* ================= SIMPAN DATA ================= */
+
+document
+.getElementById('formTambahObat')
+.addEventListener('submit', function(e){
+
+    e.preventDefault();
+
+    let daftarObat =
+        JSON.parse(localStorage.getItem('daftarObat')) || [];
+
+    const dataObat = {
+
+        nama:
+            document.getElementById('namaObat').value,
+
+        kategori:
+            document.getElementById('kategoriObat').value,
+
+        sku:
+            document.getElementById('skuObat').value,
+
+        harga_beli:
+            document.getElementById('hargaBeli').value,
+
+        harga:
+            document.getElementById('hargaJual').value,
+
+        supplier:
+            document.getElementById('supplierObat').value,
+
+        stok:
+            document.getElementById('stokObat').value,
+
+        expired:
+            document.getElementById('expiredObat').value,
+
+        batch:
+            document.getElementById('batchObat').value,
+
+        deskripsi:
+            document.getElementById('deskripsiObat').value,
+
+        gambar:
+            gambarBase64
+    };
+
+    daftarObat.push(dataObat);
+
+    localStorage.setItem(
+        'daftarObat',
+        JSON.stringify(daftarObat)
+    );
+
+    alert('Data obat berhasil disimpan ✨');
+
+    window.location.href = 'obat.html';
+});
+
+</script>
+
+</body>
+</html>

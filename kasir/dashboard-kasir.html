@@ -1,0 +1,23 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <title>Dashboard Kasir</title>
+</head>
+<body>
+    <h1>Selamat Datang Kasir</h1>
+    
+    <script src="../assets/js/auth.js"></script>
+    <script>
+        // LANGSUNG CEK DI SINI
+        let user = getUserLogin();
+        
+        if (!user) {
+            window.location.href = "../login.html"; // Belum login? Balikin!
+        } else if (user.role !== "kasir") {
+            alert("Maaf, kamu bukan kasir!");
+            window.location.href = "../user/dashboard.html"; // Bukan kasir? Balikin ke User!
+        }
+    </script>
+</body>
+</html>

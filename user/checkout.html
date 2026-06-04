@@ -1,0 +1,395 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Checkout - Apotek Densut</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+<style>
+
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+font-family:'Inter',sans-serif;
+}
+
+body{
+background:
+radial-gradient(circle at top left,#f5d0fe,transparent 30%),
+radial-gradient(circle at top right,#fbcfe8,transparent 35%),
+linear-gradient(180deg,#faf5ff,#ffffff);
+
+color:#4c1d95;
+}
+
+.container{
+max-width:1200px;
+margin:auto;
+padding:30px;
+padding-bottom:120px;
+}
+
+/* HEADER */
+
+.header{
+display:flex;
+align-items:center;
+gap:15px;
+margin-bottom:25px;
+}
+
+.back-btn{
+width:45px;
+height:45px;
+border-radius:15px;
+background:white;
+display:flex;
+justify-content:center;
+align-items:center;
+text-decoration:none;
+color:#9333ea;
+box-shadow:0 8px 20px rgba(0,0,0,.08);
+}
+
+.header h2{
+font-size:28px;
+font-weight:800;
+}
+
+/* GRID */
+
+.checkout-grid{
+display:grid;
+grid-template-columns:2fr 1fr;
+gap:25px;
+}
+
+/* CARD */
+
+.card{
+background:white;
+border-radius:25px;
+padding:25px;
+box-shadow:0 10px 25px rgba(0,0,0,.06);
+margin-bottom:20px;
+}
+
+.card-title{
+font-size:18px;
+font-weight:700;
+margin-bottom:18px;
+}
+
+/* ALAMAT */
+
+.address{
+display:flex;
+gap:15px;
+align-items:flex-start;
+}
+
+.address i{
+font-size:22px;
+color:#9333ea;
+margin-top:3px;
+}
+
+/* PRODUK */
+
+.product-item{
+display:flex;
+align-items:center;
+gap:15px;
+padding:15px 0;
+border-bottom:1px solid #eee;
+}
+
+.product-item:last-child{
+border:none;
+}
+
+.product-item img{
+width:90px;
+height:90px;
+object-fit:cover;
+border-radius:15px;
+}
+
+.product-name{
+font-weight:700;
+margin-bottom:6px;
+}
+
+.product-price{
+color:#9333ea;
+font-weight:700;
+}
+
+.product-qty{
+font-size:14px;
+color:#777;
+}
+
+/* PAYMENT */
+
+.payment-option{
+display:flex;
+justify-content:space-between;
+align-items:center;
+padding:15px;
+border:2px solid #eee;
+border-radius:15px;
+margin-bottom:12px;
+cursor:pointer;
+}
+
+.payment-option.active{
+border-color:#9333ea;
+background:#faf5ff;
+}
+
+.payment-option label{
+font-weight:600;
+cursor:pointer;
+}
+
+/* SUMMARY */
+
+.summary-row{
+display:flex;
+justify-content:space-between;
+margin-bottom:15px;
+font-size:15px;
+}
+
+.summary-total{
+padding-top:15px;
+border-top:1px solid #eee;
+font-size:22px;
+font-weight:800;
+color:#9333ea;
+}
+
+/* BUTTON */
+
+.btn-order{
+width:100%;
+padding:15px;
+border:none;
+border-radius:18px;
+background:linear-gradient(135deg,#9333ea,#ec4899);
+color:white;
+font-size:16px;
+font-weight:700;
+cursor:pointer;
+margin-top:20px;
+}
+
+.btn-order:hover{
+opacity:.95;
+}
+
+/* RESPONSIVE */
+
+@media(max-width:900px){
+
+.checkout-grid{
+grid-template-columns:1fr;
+}
+
+.container{
+padding:20px;
+}
+
+}
+
+</style>
+</head>
+<body>
+
+<div class="container">
+
+    <!-- HEADER -->
+
+    <div class="header">
+        <a href="keranjang.html" class="back-btn">
+            <i class="fa-solid fa-arrow-left"></i>
+        </a>
+
+        <h2>Checkout</h2>
+    </div>
+
+    <div class="checkout-grid">
+
+        <!-- KIRI -->
+
+        <div>
+
+            <!-- ALAMAT -->
+
+            <div class="card">
+
+                <div class="card-title">
+                    Alamat Pengiriman
+                </div>
+
+                <div class="address">
+
+                    <i class="fa-solid fa-location-dot"></i>
+
+                    <div>
+                        <strong>Nurul Muafifah</strong><br>
+                        0812-3456-7890<br><br>
+
+                        Jl. Kaliurang KM 10,
+                        Sleman, Yogyakarta,
+                        Indonesia
+                    </div>
+
+                </div>
+
+            </div>
+
+            <!-- PRODUK -->
+
+            <div class="card">
+
+                <div class="card-title">
+                    Produk Dipesan
+                </div>
+
+                <div class="product-item">
+
+                    <img src="../assets/images/paracetamol.jpeg">
+
+                    <div>
+
+                        <div class="product-name">
+                            Paracetamol
+                        </div>
+
+                        <div class="product-price">
+                            Rp 5.000
+                        </div>
+
+                        <div class="product-qty">
+                            Jumlah : 2
+                        </div>
+
+                    </div>
+
+                </div>
+
+                <div class="product-item">
+
+                    <img src="../assets/images/rivanol.jpeg">
+
+                    <div>
+
+                        <div class="product-name">
+                            Rivanol
+                        </div>
+
+                        <div class="product-price">
+                            Rp 12.000
+                        </div>
+
+                        <div class="product-qty">
+                            Jumlah : 1
+                        </div>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+            <!-- PEMBAYARAN -->
+
+            <div class="card">
+
+                <div class="card-title">
+                    Metode Pembayaran
+                </div>
+
+                <div class="payment-option active">
+                    <label>
+                        <input type="radio" name="payment" checked>
+                        Transfer Bank
+                    </label>
+
+                    <i class="fa-solid fa-building-columns"></i>
+                </div>
+
+                <div class="payment-option">
+                    <label>
+                        <input type="radio" name="payment">
+                        QRIS
+                    </label>
+
+                    <i class="fa-solid fa-qrcode"></i>
+                </div>
+
+                <div class="payment-option">
+                    <label>
+                        <input type="radio" name="payment">
+                        COD
+                    </label>
+
+                    <i class="fa-solid fa-money-bill-wave"></i>
+                </div>
+
+            </div>
+
+        </div>
+
+        <!-- KANAN -->
+
+        <div>
+
+            <div class="card">
+
+                <div class="card-title">
+                    Ringkasan Belanja
+                </div>
+
+                <div class="summary-row">
+                    <span>Subtotal</span>
+                    <span>Rp 22.000</span>
+                </div>
+
+                <div class="summary-row">
+                    <span>Ongkir</span>
+                    <span>Rp 5.000</span>
+                </div>
+
+                <div class="summary-row">
+                    <span>Biaya Layanan</span>
+                    <span>Rp 1.000</span>
+                </div>
+
+                <div class="summary-row summary-total">
+                    <span>Total</span>
+                    <span>Rp 28.000</span>
+                </div>
+
+                <button class="btn-order">
+                    <i class="fa-solid fa-bag-shopping"></i>
+                    Buat Pesanan
+                </button>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</div>
+
+</body>
+</html>

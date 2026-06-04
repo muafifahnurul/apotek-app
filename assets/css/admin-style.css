@@ -1,0 +1,222 @@
+:root {
+    /* Palet Warna Baru */
+    --primary-blue: #2c3e50;    /* Biru Gelap Profesional */
+    --accent-blue: #3498db;     /* Biru Muda untuk Aksi */
+    --cream: #fdf5e6;           /* Cream Lembut untuk Background Sidebar */
+    --dark-brown: #5d4037;      /* Coklat Tua untuk Teks/Header */
+    --soft-brown: #a1887f;      /* Coklat Muda */
+    --white: #ffffff;
+    --light-gray: #f8f9fa;
+}
+
+* {
+    box-sizing: border-box;
+    font-family: 'Poppins', sans-serif;
+}
+
+body {
+    margin: 0;
+    background-color: var(--light-gray);
+    color: var(--dark-brown);
+}
+
+.admin-wrapper {
+    display: flex;
+    min-height: 100vh;
+}
+
+/* --- SIDEBAR (Inspirasi image_93f4fe.jpg) --- */
+.admin-sidebar {
+    width: 280px;
+    background-color: var(--cream);
+    border-right: 1px solid var(--soft-brown);
+    display: flex;
+    flex-direction: column;
+    position: sticky;
+    top: 0;
+    height: 100vh;
+}
+
+.sidebar-user-info {
+    background-color: var(--primary-blue);
+    color: var(--white);
+    padding: 40px 20px;
+    text-align: center;
+}
+
+.profile-frame {
+    width: 80px;
+    height: 80px;
+    border-radius: 50%;
+    border: 3px solid var(--soft-brown);
+    margin: 0 auto 15px;
+    overflow: hidden;
+    background-color: var(--white);
+}
+
+.profile-frame img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.sidebar-user-info h3 {
+    font-size: 16px;
+    margin: 0;
+    letter-spacing: 1px;
+}
+
+.sidebar-user-info p {
+    font-size: 12px;
+    opacity: 0.8;
+    margin: 5px 0 0;
+}
+
+.sidebar-menu {
+    padding: 20px 10px;
+    flex: 1;
+    overflow-y: auto;
+}
+
+.menu-item {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 12px 15px;
+    text-decoration: none;
+    color: var(--dark-brown);
+    font-size: 14px;
+    border-radius: 8px;
+    transition: 0.3s;
+    margin-bottom: 4px;
+}
+
+.menu-item:hover, .menu-item.active {
+    background-color: var(--soft-brown);
+    color: var(--white);
+}
+
+.menu-divider {
+    height: 1px;
+    background: var(--soft-brown);
+    opacity: 0.3;
+    margin: 15px 10px;
+}
+
+.logout {
+    color: #c0392b;
+    font-weight: 600;
+}
+
+/* --- MAIN CONTENT --- */
+.admin-main {
+    flex: 1;
+    padding: 30px;
+}
+
+h1 {
+    font-size: 24px;
+    color: var(--primary-blue);
+    margin-bottom: 25px;
+}
+
+/* --- STATS CARDS --- */
+.stats-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 20px;
+    margin-bottom: 30px;
+}
+
+.stat-card {
+    background: var(--white);
+    padding: 20px;
+    border-radius: 12px;
+    box-shadow: 0 4px 6px rgba(0,0,0,0.05);
+    border-left: 5px solid var(--accent-blue);
+}
+
+.stat-card h3 {
+    font-size: 14px;
+    color: var(--soft-brown);
+    margin: 0;
+}
+
+.stat-card p {
+    font-size: 24px;
+    font-weight: 700;
+    margin: 10px 0 0;
+    color: var(--primary-blue);
+}
+
+.stat-card p.danger {
+    color: #e74c3c;
+}
+
+/* --- TABLES --- */
+.content-card {
+    background: var(--white);
+    padding: 25px;
+    border-radius: 12px;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.05);
+}
+
+.card-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 20px;
+}
+
+.modern-table {
+    width: 100%;
+    border-collapse: collapse;
+}
+
+.modern-table th {
+    text-align: left;
+    padding: 15px;
+    background-color: var(--light-gray);
+    color: var(--dark-brown);
+    font-size: 13px;
+    text-transform: uppercase;
+}
+
+.modern-table td {
+    padding: 15px;
+    border-bottom: 1px solid #eee;
+    font-size: 14px;
+}
+
+/* --- BUTTONS --- */
+.btn-primary {
+    background-color: var(--accent-blue);
+    color: white;
+    border: none;
+    padding: 10px 20px;
+    border-radius: 6px;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+.btn-primary:hover {
+    background-color: var(--primary-blue);
+}
+
+/* --- FORMS --- */
+form input, form select, form textarea {
+    width: 100%;
+    padding: 12px;
+    margin-bottom: 15px;
+    border: 1px solid var(--soft-brown);
+    border-radius: 6px;
+    background-color: var(--white);
+}
+
+.img-preview {
+    width: 100px;
+    height: 100px;
+    object-fit: cover;
+    border-radius: 8px;
+    cursor: pointer;
+}

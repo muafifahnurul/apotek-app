@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Profil Saya - Apotek Densut</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root { --primary: #9333ea; --accent: #ec4899; }
+        * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Inter', sans-serif; }
+        body { background: #fdf2f8; color: #4c1d95; padding-bottom: 50px; }
+
+        .container { max-width: 500px; margin: 20px auto; padding: 0 20px; }
+        
+        /* Header Back Button */
+        .back-nav { margin-bottom: 20px; }
+        .back-nav a { color: #4c1d95; font-size: 20px; text-decoration: none; }
+
+        /* Profile Card */
+        .profile-card {
+            background: white; border-radius: 40px; padding: 40px 30px; text-align: center;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.05); margin-bottom: 25px;
+        }
+        .avatar { width: 100px; height: 100px; border-radius: 50%; margin: 0 auto 20px; background: #f3e8ff; display: flex; align-items: center; justify-content: center; font-size: 40px; color: var(--primary); }
+        .name { font-size: 24px; font-weight: 700; margin-bottom: 5px; }
+        .email { color: #6b7280; margin-bottom: 20px; }
+        .btn-edit { background: var(--accent); color: white; border: none; padding: 12px 30px; border-radius: 25px; font-weight: 600; cursor: pointer; }
+
+        /* Menu List */
+        .menu-list { background: white; border-radius: 30px; padding: 10px; box-shadow: 0 10px 30px rgba(0,0,0,0.05); }
+        .menu-link {
+            width: 100%; display: flex; align-items: center; justify-content: space-between;
+            padding: 20px; cursor: pointer; text-decoration: none; color: #374151;
+            border-bottom: 1px solid #f3f4f6; transition: 0.3s;
+        }
+        .menu-link:last-child { border-bottom: none; }
+        .menu-link i { color: var(--primary); width: 25px; }
+        .menu-link:hover { background: #fdf2f8; border-radius: 20px; }
+    </style>
+</head>
+
+<body>
+    <div class="container">
+        <!-- Ikon Kembali -->
+        <div class="back-nav">
+            <a href="dashboard.html"><i class="fa-solid fa-arrow-left"></i></a>
+        </div>
+
+        <div class="profile-card">
+            <div class="avatar"><i class="fa-solid fa-user"></i></div>
+            <h2 class="name">Nurul Muafifah</h2>
+            <p class="email">nurul@email.com</p>
+            <button class="btn-edit" onclick="window.location.href='edit-profil.html'">
+                <i class="fa-solid fa-pen"></i> Edit Profil
+            </button>
+        </div>
+
+        <!-- Menu List (Berfungsi sebagai link) -->
+        <div class="menu-list">
+            <a href="alamat.html" class="menu-link"><i class="fa-solid fa-location-dot"></i> Kelola Alamat <span><i class="fa-solid fa-chevron-right"></i></span></a>
+            <a href="riwayat-transaksi.html" class="menu-link"><i class="fa-solid fa-clock-rotate-left"></i> Riwayat Transaksi <span><i class="fa-solid fa-chevron-right"></i></span></a>
+            <a href="riwayat-resep.html" class="menu-link"><i class="fa-solid fa-file-medical"></i> Riwayat Resep <span><i class="fa-solid fa-chevron-right"></i></span></a>
+            <a href="ubah-password.html" class="menu-link"><i class="fa-solid fa-lock"></i> Ubah Password <span><i class="fa-solid fa-chevron-right"></i></span></a>
+            <a href="#" class="menu-link" style="color: #ef4444;" onclick="konfirmasiLogout()"><i class="fa-solid fa-right-from-bracket"></i> Logout <span><i class="fa-solid fa-chevron-right"></i></span></a>
+        </div>
+    </div>
+
+    <script>
+        function konfirmasiLogout() {
+            if(confirm("Apakah Anda yakin ingin logout?")) {
+                window.location.href="../login.html";
+            }
+        }
+    </script>
+</body>
+</html>

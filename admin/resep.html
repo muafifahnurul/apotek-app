@@ -1,0 +1,597 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Kelola Resep - Apotek Densut</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Poppins:wght@400;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css"/>
+
+<style>
+
+/* ================= MATCH FULL OBAT THEME ================= */
+
+:root{
+
+    --bg:#fff8fd;
+    --bg2:#fdf4ff;
+
+    --sidebar:#6d28d9;
+    --sidebar2:#9333ea;
+
+    --primary:#ec4899;
+    --primary2:#d946ef;
+    --primary3:#8b5cf6;
+
+    --white:#ffffff;
+
+    --text:#4c1d95;
+    --muted:#a855f7;
+
+    --border:#f3d4ea;
+
+    --card:rgba(255,255,255,.82);
+
+    --shadow:0 15px 40px rgba(217,70,239,.12);
+}
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:'Inter',sans-serif;
+}
+
+body{
+    min-height:100vh;
+    display:flex;
+    overflow-x:hidden;
+
+    background:
+        radial-gradient(circle at top left,#ffe4f1 0%,transparent 25%),
+        radial-gradient(circle at bottom right,#f5d0fe 0%,transparent 30%),
+        linear-gradient(135deg,#fff8fc,#faf5ff,#fdf4ff);
+    color:var(--text);
+}
+
+/* ================= SIDEBAR (100% SAMA OBAT) ================= */
+.admin-sidebar{
+
+    width:290px;
+    height:100vh;
+
+    position:fixed;
+
+    top:0;
+    left:-290px;
+
+    z-index:1000;
+
+    padding:28px 20px;
+
+    background:
+        linear-gradient(
+            180deg,
+            #6d28d9,
+            #9333ea,
+            #c026d3
+        );
+
+    transition:.35s ease;
+
+    overflow:hidden;
+
+    box-shadow:
+        0 0 50px rgba(147,51,234,.25);
+}
+
+.admin-sidebar.show-sidebar{
+    left:0;
+}
+
+.admin-sidebar::before{
+
+    content:'';
+
+    position:absolute;
+
+    width:220px;
+    height:220px;
+
+    border-radius:50%;
+
+    background:
+        rgba(255,255,255,.08);
+
+    top:-60px;
+    right:-60px;
+}
+
+.admin-sidebar::after{
+
+    content:'';
+
+    position:absolute;
+
+    width:180px;
+    height:180px;
+
+    border-radius:50%;
+
+    background:
+        rgba(255,255,255,.06);
+
+    bottom:-60px;
+    left:-60px;
+}
+
+.sidebar-brand{
+
+    display:flex;
+    align-items:center;
+    gap:14px;
+
+    margin-bottom:42px;
+
+    position:relative;
+    z-index:2;
+}
+
+.brand-logo{
+
+    width:58px;
+    height:58px;
+
+    border-radius:20px;
+
+    display:flex;
+    align-items:center;
+    justify-content:center;
+
+    background:
+        linear-gradient(
+            135deg,
+            #ec4899,
+            #fb7185
+        );
+
+    color:white;
+
+    font-size:22px;
+
+    box-shadow:
+        0 12px 25px rgba(236,72,153,.35);
+}
+
+.sidebar-brand h2{
+
+    color:white;
+
+    font-size:20px;
+
+    font-weight:800;
+}
+
+.sidebar-brand p{
+
+    color:#ede9fe;
+
+    font-size:12px;
+}
+
+.sidebar-menu{
+
+    display:flex;
+    flex-direction:column;
+
+    gap:10px;
+
+    position:relative;
+    z-index:2;
+
+    height:calc(100% - 110px);
+}
+
+.menu-item{
+
+    display:flex;
+    align-items:center;
+    gap:14px;
+
+    padding:15px 18px;
+
+    border-radius:18px;
+
+    color:#f5f3ff;
+
+    text-decoration:none;
+
+    cursor:pointer;
+
+    transition:.3s ease;
+
+    font-size:14px;
+    font-weight:600;
+}
+
+.menu-item i{
+
+    width:18px;
+    text-align:center;
+}
+
+.menu-item:hover{
+
+    background:
+        rgba(255,255,255,.14);
+
+    transform:translateX(5px);
+}
+
+.menu-item.active{
+
+    background:
+        linear-gradient(
+            135deg,
+            rgba(255,255,255,.22),
+            rgba(255,255,255,.08)
+        );
+
+    border:1px solid rgba(255,255,255,.15);
+
+    box-shadow:
+        0 10px 25px rgba(255,255,255,.08);
+}
+
+.logout{
+    margin-top:auto;
+}
+
+.menu-item.logout{
+
+    background:
+        rgba(255,255,255,.08);
+}
+
+.menu-item.logout:hover{
+
+    background:
+        linear-gradient(
+            135deg,
+            #fb7185,
+            #ec4899
+        );
+}
+
+/* ================= OVERLAY ================= */
+
+.sidebar-overlay{
+
+    position:fixed;
+    inset:0;
+
+    background:
+        rgba(88,28,135,.35);
+
+    backdrop-filter:blur(5px);
+
+    z-index:999;
+
+    opacity:0;
+    visibility:hidden;
+
+    transition:.3s ease;
+}
+
+.sidebar-overlay.show-overlay{
+
+    opacity:1;
+    visibility:visible;
+}
+
+/* ================= CONTENT ================= */
+
+.admin-container{
+    flex:1;
+    width:100%;
+}
+
+.main-content{
+    max-width:1500px;
+    margin:auto;
+    padding:32px;
+}
+
+/* ================= TOPBAR ================= */
+
+.top-navbar{
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    margin-bottom:30px;
+}
+
+.hamburger-btn,
+.back-btn{
+    width:52px;
+    height:52px;
+    border:none;
+    border-radius:18px;
+    background:rgba(255,255,255,.78);
+    box-shadow:var(--shadow);
+    cursor:pointer;
+    transition:.3s;
+    color:#d946ef;
+}
+
+.hamburger-btn:hover,
+.back-btn:hover{
+    background:linear-gradient(135deg,#ec4899,#d946ef);
+    color:white;
+    transform:translateY(-3px);
+}
+
+/* ================= HEADER ================= */
+
+.page-header{
+    background:linear-gradient(135deg,#ec4899,#d946ef,#8b5cf6);
+    padding:32px;
+    border-radius:30px;
+    color:white;
+    margin-bottom:25px;
+    box-shadow:0 20px 45px rgba(217,70,239,.22);
+}
+
+.page-header h1{
+    font-size:28px;
+    font-weight:800;
+    font-family:'Poppins',sans-serif;
+}
+
+.page-header p{
+    font-size:13px;
+    opacity:.9;
+}
+
+/* ================= FILTER ================= */
+
+.table-controls{
+    display:flex;
+    gap:16px;
+    margin-bottom:20px;
+    flex-wrap:wrap;
+}
+
+.search-box{
+    position:relative;
+    width:380px;
+}
+
+.search-box input{
+    width:100%;
+    padding:15px 18px 15px 50px;
+    border:none;
+    border-radius:18px;
+    background:rgba(255,255,255,.75);
+    box-shadow:var(--shadow);
+}
+
+.search-box i{
+    position:absolute;
+    left:18px;
+    top:50%;
+    transform:translateY(-50%);
+    color:#d946ef;
+}
+
+.filter-select{
+    padding:14px 16px;
+    border:none;
+    border-radius:16px;
+    background:rgba(255,255,255,.75);
+    box-shadow:var(--shadow);
+}
+
+/* ================= TABLE ================= */
+
+.data-card{
+    background:rgba(255,255,255,.82);
+    backdrop-filter:blur(18px);
+    border-radius:28px;
+    padding:26px;
+    box-shadow:var(--shadow);
+}
+
+.custom-table{
+    width:100%;
+    border-collapse:collapse;
+}
+
+.custom-table th{
+    padding:16px;
+    font-size:12px;
+    color:#9333ea;
+    background:#faf5ff;
+    text-transform:uppercase;
+}
+
+.custom-table td{
+    padding:18px;
+    border-bottom:1px solid #f3e8ff;
+}
+
+.custom-table tbody tr:hover{
+    background:rgba(236,72,153,.06);
+}
+
+/* ================= STATUS (KOMPAK) ================= */
+
+.status-badge{
+    padding:6px 12px;
+    border-radius:999px;
+    font-size:11px;
+    display:inline-flex;
+    align-items:center;
+    gap:6px;
+}
+
+/* ================= BUTTON (KOMPAK IKON) ================= */
+
+.btn-action{
+    border:none;
+    padding:8px 12px;
+    border-radius:12px;
+    background:white;
+    box-shadow:var(--shadow);
+    cursor:pointer;
+    font-size:12px;
+    transition:.25s;
+}
+
+.btn-action i{
+    font-size:12px;
+}
+
+.btn-action:hover{
+    transform:translateY(-3px);
+}
+
+/* ================= MODAL CLEAN ================= */
+
+.modal-resep{
+    position:fixed;
+    inset:0;
+    background:rgba(88,28,135,.4);
+    display:none;
+    justify-content:center;
+    align-items:center;
+}
+
+.modal-resep.show-modal{display:flex;}
+
+.modal-content-card{
+    width:90%;
+    max-width:850px;
+    background:white;
+    border-radius:26px;
+    overflow:hidden;
+}
+
+.modal-header{
+    padding:18px;
+    background:#faf5ff;
+    display:flex;
+    justify-content:space-between;
+}
+
+.modal-body{
+    display:grid;
+    grid-template-columns:1fr 1fr;
+    gap:20px;
+    padding:20px;
+}
+
+.modal-footer{
+    padding:15px;
+    display:flex;
+    justify-content:flex-end;
+    gap:10px;
+    background:#faf5ff;
+}
+
+</style>
+</head>
+
+<body>
+
+<!-- SIDEBAR (SUDAH 100% SAMA OBAT) -->
+<div class="admin-sidebar" id="adminSidebar">
+
+    <div class="sidebar-brand">
+        <div class="brand-logo">
+            <i class="fa-solid fa-capsules"></i>
+        </div>
+        <div>
+            <h2>Apotek Densut</h2>
+            <p>Modern Admin Dashboard</p>
+        </div>
+    </div>
+
+    <nav>
+        <a class="menu-item" href="dashboard.html"><i class="fa-solid fa-chart-pie"></i>Dashboard</a>
+        <a class="menu-item" href="obat.html"><i class="fa-solid fa-pills"></i>Obat</a>
+        <a class="menu-item active" href="resep.html"><i class="fa-solid fa-file-medical"></i>Resep</a>
+        <a class="menu-item" href="pesanan.html"><i class="fa-solid fa-cart-shopping"></i>Pesanan</a>
+        <a class="menu-item" href="laporan.html"><i class="fa-solid fa-chart-line"></i>Laporan</a>
+        <a class="menu-item" href="feedback.html"><i class="fa-solid fa-comment-dots"></i>Feedback</a>
+        <a class="menu-item logout" href="../login.html"><i class="fa-solid fa-right-from-bracket"></i>Logout</a>
+    </nav>
+
+</div>
+
+<!-- CONTENT -->
+<div class="admin-container">
+<main class="main-content">
+
+<header class="top-navbar">
+    <button class="hamburger-btn" onclick="toggleSidebar()">
+        <i class="fa-solid fa-bars"></i>
+    </button>
+    <button class="back-btn" onclick="history.back()">
+        <i class="fa-solid fa-arrow-left"></i>
+    </button>
+</header>
+
+<section class="page-header">
+    <h1>Kelola Resep</h1>
+    <p>Validasi resep pasien dengan tampilan modern.</p>
+</section>
+
+<section class="table-controls">
+    <div class="search-box">
+        <i class="fa-solid fa-magnifying-glass"></i>
+        <input placeholder="Cari pasien atau ID...">
+    </div>
+
+    <select class="filter-select">
+        <option>Semua Status</option>
+        <option>Menunggu</option>
+        <option>Selesai</option>
+        <option>Ditolak</option>
+    </select>
+</section>
+
+<section class="data-card">
+<table class="custom-table">
+<thead>
+<tr>
+<th>ID</th>
+<th>Pasien</th>
+<th>Dokter</th>
+<th>Tanggal</th>
+<th>Status</th>
+<th>Aksi</th>
+</tr>
+</thead>
+<tbody id="listResep"></tbody>
+</table>
+</section>
+
+</main>
+</div>
+
+<script>
+function toggleSidebar(){
+document.getElementById('adminSidebar').classList.toggle('show-sidebar');
+}
+
+/* ALUR TETAP */
+function tutupModal(){
+document.getElementById('modalResep').classList.remove('show-modal');
+}
+</script>
+
+</body>
+</html>

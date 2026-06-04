@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Upload Resep - Apotek Densut</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * { margin:0; padding:0; box-sizing:border-box; font-family:'Inter', sans-serif; }
+        body { background: radial-gradient(circle at top left,#f5d0fe,transparent 30%), radial-gradient(circle at top right,#fbcfe8,transparent 35%), linear-gradient(180deg,#faf5ff,#ffffff); color:#4c1d95; }
+        .container { max-width:800px; margin:auto; padding:30px; }
+
+        .header { display:flex; align-items:center; gap:15px; margin-bottom:25px; }
+        .back-btn { width:45px; height:45px; border-radius:15px; background:white; display:flex; justify-content:center; align-items:center; text-decoration:none; color:#9333ea; box-shadow:0 8px 20px rgba(0,0,0,.08); }
+        .card { background:white; border-radius:25px; padding:30px; box-shadow:0 10px 25px rgba(0,0,0,.06); }
+
+        /* UPLOAD STYLE */
+        .upload-wrapper { margin-bottom: 25px; }
+        .upload-area { border: 3px dashed #c084fc; border-radius: 20px; padding: 40px; text-align: center; background: #faf5ff; cursor: pointer; transition: .3s; display: block; }
+        .upload-area:hover { background: #f3e8ff; border-color: #9333ea; }
+        .upload-area i { font-size: 50px; color: #9333ea; margin-bottom: 15px; }
+        
+        #previewBox { margin-top: 20px; display: none; text-align: center; }
+        #previewImage { max-width: 100%; max-height: 300px; border-radius: 15px; border: 2px solid #9333ea; }
+        .btn-change { margin-top: 10px; background: #f3e8ff; color: #9333ea; border: none; padding: 8px 15px; border-radius: 10px; cursor: pointer; font-weight: 600; }
+
+        /* FORM */
+        .grid { display:grid; grid-template-columns:1fr 1fr; gap:20px; }
+        .form-group { margin-top: 20px; }
+        .form-group label { display:block; font-weight:600; margin-bottom:8px; font-size: 14px;}
+        .form-control { width:100%; padding:14px; border:2px solid #eee; border-radius:15px; outline:none; }
+        .form-control:focus { border-color:#9333ea; }
+        .btn-submit { width:100%; padding:15px; margin-top:25px; border:none; border-radius:18px; background:linear-gradient(135deg,#9333ea,#ec4899); color:white; font-size:16px; font-weight:700; cursor:pointer; }
+        
+        /* TOAST NOTIFICATION */
+        .toast { position: fixed; bottom: 20px; right: 20px; background: #9333ea; color: white; padding: 15px 25px; border-radius: 15px; display: none; box-shadow: 0 5px 15px rgba(0,0,0,0.2); z-index: 1000; animation: fadeIn 0.5s; }
+        @keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <div class="header">
+        <a href="dashboard.html" class="back-btn"><i class="fa-solid fa-arrow-left"></i></a>
+        <h2>Upload Resep Dokter</h2>
+    </div>
+
+    <div class="card">
+        <div class="upload-wrapper">
+            <label for="resepImage" class="upload-area" id="dropArea">
+                <i class="fa-solid fa-cloud-arrow-up"></i>
+                <h3>Klik untuk Upload Resep</h3>
+                <p>Format: JPG, PNG</p>
+            </label>
+            <input type="file" id="resepImage" accept="image/*" hidden>
+            
+            <div id="previewBox">
+                <img id="previewImage" src="#" alt="Preview">
+                <br>
+                <button class="btn-change" onclick="document.getElementById('resepImage').click()">Ganti Foto</button>
+            </div>
+        </div>
+
+        <div class="grid">
+            <div class="form-group"><label>Nama Pasien</label><input type="text" class="form-control" placeholder="Nama lengkap"></div>
+            <div class="form-group"><label>Nomor Telepon</label><input type="text" class="form-control" placeholder="08xxxxxxxxxx"></div>
+        </div>
+        <div class="grid">
+            <div class="form-group"><label>Nama Dokter</label><input type="text" class="form-control" placeholder="dr. Nama Dokter"></div>
+            <div class="form-group"><label>Tanggal Resep</label><input type="date" class="form-control"></div>
+        </div>
+        <div class="form-group"><label>Rumah Sakit / Klinik</label><input type="text" class="form-control" placeholder="Nama Instansi Kesehatan"></div>
+        <div class="form-group"><label>Catatan Tambahan</label><textarea class="form-control" style="height:100px; resize:none;" placeholder="Informasi detail resep..."></textarea></div>
+
+        <button class="btn-submit" onclick="kirimResep()"><i class="fa-solid fa-paper-plane"></i> Kirim Resep</button>
+    </div>
+</div>
+
+<div id="toast" class="toast">Resep berhasil terkirim!</div>
+
+<script>
+    // Preview Image
+    const resepInput = document.getElementById('resepImage');
+    const previewBox = document.getElementById('previewBox');
+    const previewImage = document.getElementById('previewImage');
+    const dropArea = document.getElementById('dropArea');
+
+    resepInput.addEventListener('change', function() {
+        const file = this.files[0];
+        if (file) {
+            const reader = new FileReader();
+            reader.onload = function(e) {
+                previewImage.src = e.target.result;
+                previewBox.style.display = 'block';
+                dropArea.style.display = 'none';
+            }
+            reader.readAsDataURL(file);
+        }
+    });
+
+    // Notifikasi
+    function kirimResep() {
+        const toast = document.getElementById('toast');
+        toast.style.display = 'block';
+        setTimeout(() => {
+            toast.style.display = 'none';
+        }, 3000);
+    }
+</script>
+
+</body>
+</html>

@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Logout - Apotek Densut</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css"/>
+
+<style>
+    body{
+        margin:0;
+        font-family:'Inter',sans-serif;
+        background:linear-gradient(135deg,#eef2ff,#f0f9ff);
+        display:flex;
+        justify-content:center;
+        align-items:center;
+        height:100vh;
+    }
+
+    .card{
+        background:white;
+        padding:40px;
+        border-radius:20px;
+        box-shadow:0 20px 40px rgba(0,0,0,.1);
+        text-align:center;
+        width:350px;
+    }
+
+    .icon{
+        font-size:50px;
+        color:#ef4444;
+        margin-bottom:15px;
+    }
+
+    h2{
+        margin-bottom:10px;
+    }
+
+    p{
+        color:#64748b;
+        font-size:14px;
+        margin-bottom:25px;
+    }
+
+    .btn-group{
+        display:flex;
+        gap:10px;
+        justify-content:center;
+    }
+
+    button{
+        padding:10px 18px;
+        border:none;
+        border-radius:10px;
+        cursor:pointer;
+        font-weight:600;
+        transition:.2s;
+    }
+
+    .yes{
+        background:#ef4444;
+        color:white;
+    }
+
+    .yes:hover{
+        background:#dc2626;
+    }
+
+    .no{
+        background:#e2e8f0;
+        color:#0f172a;
+    }
+
+    .no:hover{
+        background:#cbd5e1;
+    }
+</style>
+</head>
+
+<body>
+
+<div class="card">
+    <div class="icon">
+        <i class="fa-solid fa-right-from-bracket"></i>
+    </div>
+
+    <h2>Konfirmasi Logout</h2>
+    <p>Apakah kamu yakin ingin keluar dari akun ini?</p>
+
+    <div class="btn-group">
+        <button class="yes" onclick="logoutNow()">Ya, Logout</button>
+        <button class="no" onclick="stay()">Tidak</button>
+    </div>
+</div>
+
+<script>
+function logoutNow(){
+    // bersihkan data login kalau ada
+    localStorage.clear();
+
+    // arahkan ke login
+    window.location.href = "login.html";
+}
+
+function stay(){
+    // balik ke halaman sebelumnya (dashboard)
+    window.history.back();
+}
+</script>
+
+</body>
+</html>

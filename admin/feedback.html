@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Feedback - Apotek Densut</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root {
+            --sidebar-gradient: linear-gradient(180deg, #a855f7, #d946ef);
+            --bg-color: #fdf2f8;
+            --text-dark: #4a044e;
+            --card-bg: #ffffff;
+            --accent-color: #d946ef;
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Poppins', sans-serif; }
+        body { background: var(--bg-color); display: flex; min-height: 100vh; color: var(--text-dark); }
+
+        /* SIDEBAR */
+        .sidebar { width: 280px; background: var(--sidebar-gradient); padding: 30px 20px; color: white; display: flex; flex-direction: column; }
+        .brand-box { display: flex; align-items: center; gap: 15px; margin-bottom: 50px; padding-left: 10px; }
+        .logo-box { background: #fb7185; padding: 12px; border-radius: 15px; font-size: 20px; }
+        .brand-text h2 { font-size: 18px; font-weight: 700; }
+        .menu { list-style: none; flex: 1; }
+        .menu-item { padding: 14px 20px; margin-bottom: 5px; border-radius: 16px; cursor: pointer; display: flex; align-items: center; gap: 15px; transition: 0.4s; color: rgba(255,255,255,0.8); text-decoration: none; }
+        .menu-item:hover, .menu-item.active { background: rgba(255, 255, 255, 0.25); color: #fff; }
+        .logout-box { background: rgba(255, 255, 255, 0.15); border-radius: 16px; padding: 15px 20px; display: flex; align-items: center; gap: 15px; color: white; text-decoration: none; }
+
+        /* MAIN CONTENT */
+        .main-content { flex: 1; padding: 40px; }
+        .header-section { display: flex; justify-content: space-between; align-items: center; margin-bottom: 30px; }
+        .header-section h1 { font-size: 24px; font-weight: 600; }
+        
+        /* MODERN CARDS CONTAINER */
+        .card-container { display: grid; grid-template-columns: repeat(auto-fill, minmax(350px, 1fr)); gap: 20px; }
+        
+        /* EMPTY STATE (Tampilan kalau data kosong) */
+        .empty-state {
+            grid-column: 1 / -1;
+            text-align: center;
+            padding: 80px 20px;
+            background: rgba(255, 255, 255, 0.5);
+            border: 2px dashed #e5e7eb;
+            border-radius: 24px;
+            color: #9ca3af;
+        }
+        .empty-state i { font-size: 48px; margin-bottom: 15px; color: #d1d5db; }
+    </style>
+</head>
+<body>
+
+    <aside class="sidebar">
+        <div class="brand-box">
+            <div class="logo-box"><i class="fa-solid fa-pills"></i></div>
+            <div class="brand-text"><h2>Apotek Densut</h2><p style="font-size: 11px; opacity: 0.8;">Admin Dashboard</p></div>
+        </div>
+        <nav class="menu">
+            <a href="dashboard.html" class="menu-item"><i class="fa-solid fa-chart-pie"></i> Dashboard</a>
+            <a href="obat.html" class="menu-item"><i class="fa-solid fa-pills"></i> Obat</a>
+            <a href="resep.html" class="menu-item"><i class="fa-solid fa-file-medical"></i> Resep</a>
+            <a href="pesanan.html" class="menu-item"><i class="fa-solid fa-cart-shopping"></i> Pesanan</a>
+            <a href="laporan.html" class="menu-item"><i class="fa-solid fa-chart-line"></i> Laporan</a>
+            <a href="feedback.html" class="menu-item active"><i class="fa-solid fa-comment-dots"></i> Feedback</a>
+        </nav>
+        <a href="../login.html" class="logout-box"><i class="fa-solid fa-right-from-bracket"></i> <span>Logout</span></a>
+    </aside>
+
+    <main class="main-content">
+        <div class="header-section">
+            <h1>Feedback Pelanggan</h1>
+            <button style="padding: 10px 20px; border-radius: 12px; border: none; background: var(--accent-color); color: white; cursor: pointer;">
+                <i class="fa-solid fa-download"></i> Export Data
+            </button>
+        </div>
+
+        <div class="card-container">
+            <!-- Jika tidak ada data, gunakan div empty-state ini -->
+            <div class="empty-state">
+                <i class="fa-solid fa-inbox"></i>
+                <p>Belum ada feedback yang masuk.</p>
+            </div>
+            
+            <!-- Tambahkan card di bawah sini saat data sudah tersedia -->
+        </div>
+    </main>
+
+</body>
+</html>
